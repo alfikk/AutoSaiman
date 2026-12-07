@@ -57,6 +57,8 @@ src/
   Server Action и `app/api/*` вызывают **один и тот же сервис** — при подключении БД меняется только `service.ts`.
 - **Серверный код помечен `import "server-only"`** — его случайный импорт в клиентский компонент сломает сборку, а не утечёт в браузер.
 - **Тексты отделены от вёрстки** (`content/`) — их можно перенести в CMS без правки компонентов.
+- **Дизайн-токены — в `src/app/globals.css`** (`@theme`): цвета, сетка 1312 px, скругления. В компонентах только
+  утилиты из токенов (`bg-brand`, `text-muted`, `rounded-card`), без произвольных HEX.
 - **Ссылки типизированы** (`typedRoutes`): `<Link href="/neto">` не скомпилируется.
 - **Cache Components включены** (Next.js 16): страницы по умолчанию пререндерятся;
   чтение времени/случайных значений и данные запроса требуют явного `"use cache"` или `connection()`.
@@ -84,6 +86,6 @@ src/
 
 - Тексты-заглушки: `src/content/home.ts`
 - Контакты и описание: `src/config/site.ts`
-- Логотип (`src/components/layout/logo.tsx`), favicon (`src/app/favicon.ico`), фирменный цвет (`src/app/globals.css`)
+- Логотип (`src/components/layout/logo.tsx`), favicon (`src/app/favicon.ico`)
 - Отправка заявок (БД / Telegram / CRM): `src/features/leads/service.ts`
 - `NEXT_PUBLIC_SITE_URL` в окружении продакшена

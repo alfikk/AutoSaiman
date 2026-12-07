@@ -3,10 +3,10 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const controlClassName = cn(
-  "w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base text-neutral-900",
-  "transition-colors placeholder:text-neutral-400",
-  "focus:border-brand-500 focus:ring-2 focus:ring-brand-500/20 focus:outline-none",
-  "aria-invalid:border-red-500 aria-invalid:focus:ring-red-500/20",
+  "w-full rounded-btn border border-line bg-white px-4 py-3 text-base text-ink",
+  "transition-colors placeholder:text-muted",
+  "focus:border-brand focus:ring-3 focus:ring-brand-soft focus:outline-none",
+  "aria-invalid:border-brand aria-invalid:bg-brand-soft",
 );
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
@@ -44,7 +44,7 @@ export function Field({ id, name, label, error, children }: FieldProps) {
 
   return (
     <div className="grid gap-1.5">
-      <label htmlFor={id} className="text-sm font-medium text-neutral-800">
+      <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
       </label>
       {children({
@@ -54,7 +54,7 @@ export function Field({ id, name, label, error, children }: FieldProps) {
         "aria-describedby": error ? errorId : undefined,
       })}
       {error ? (
-        <p id={errorId} className="text-sm text-red-600">
+        <p id={errorId} className="text-sm text-brand">
           {error}
         </p>
       ) : null}

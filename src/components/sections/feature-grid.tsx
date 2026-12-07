@@ -28,12 +28,10 @@ export function FeatureGrid({
         {items.map((item) => (
           <li
             key={item.title}
-            className="rounded-2xl border border-neutral-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+            className="rounded-card border border-line bg-white p-6 transition-shadow hover:shadow-md"
           >
-            <h3 className="text-lg font-semibold text-neutral-900">
-              {item.title}
-            </h3>
-            <p className="mt-2 text-neutral-600">{item.description}</p>
+            <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+            <p className="mt-2 text-muted">{item.description}</p>
           </li>
         ))}
       </ul>

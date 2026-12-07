@@ -23,16 +23,17 @@ export function Section({
   ...props
 }: SectionProps) {
   return (
-    // scroll-mt — чтобы якорь не прятался под липкой шапкой
+    // scroll-mt — чтобы якорь не прятался под липкой шапкой;
+    // шаг между секциями по макету — 80 px, на телефоне 48 px
     <section
-      className={cn("scroll-mt-16 py-16 sm:py-24", className)}
+      className={cn("scroll-mt-16 py-12 md:py-20", className)}
       {...props}
     >
       <Container>
         {title ? (
           <div className="mx-auto mb-12 max-w-2xl text-center">
             {eyebrow ? (
-              <p className="text-sm font-semibold tracking-wider text-brand-600 uppercase">
+              <p className="text-sm font-semibold tracking-wider text-brand uppercase">
                 {eyebrow}
               </p>
             ) : null}
@@ -40,7 +41,7 @@ export function Section({
               {title}
             </h2>
             {description ? (
-              <p className="mt-4 text-lg text-pretty text-neutral-600">
+              <p className="mt-4 text-lg text-pretty text-muted">
                 {description}
               </p>
             ) : null}

@@ -19,13 +19,13 @@ export default function HomePage() {
       <FeatureGrid
         id="advantages"
         columns={4}
-        className="bg-neutral-50"
+        className="bg-surface"
         {...homeContent.advantages}
       />
       <Steps id="process" {...homeContent.process} />
       <ContactSection
         id="contacts"
-        className="bg-neutral-50"
+        className="bg-surface"
         {...homeContent.contacts}
       />
     </>

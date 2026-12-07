@@ -16,12 +16,12 @@ export function Logo({ className }: { className?: string }) {
     >
       <span
         aria-hidden="true"
-        className="flex size-8 items-center justify-center rounded-lg bg-brand-500 text-sm font-black text-white"
+        className="flex size-8 items-center justify-center rounded-btn bg-brand text-sm font-black text-white"
       >
         AS
       </span>
       <span>
-        Auto <span className="text-brand-500">Saiman</span>
+        Auto <span className="text-brand">Saiman</span>
       </span>
     </Link>
   );

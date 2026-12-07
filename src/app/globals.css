@@ -1,15 +1,64 @@
 @import "tailwindcss";
 
-/* Дизайн-токены проекта: меняются здесь — применяются во всех компонентах. */
+/*
+ * Дизайн-токены AutoSaiman. Значения сняты с вёрстки по макету Figma (блок :root).
+ * Tailwind превращает каждый токен в утилиты: bg-brand, text-muted, rounded-card,
+ * max-w-content. Меняются здесь — применяются во всех компонентах.
+ */
 @theme {
-  /* TODO: подобрать фирменный цвет */
-  --color-brand-50: #fff7ed;
-  --color-brand-100: #ffedd5;
-  --color-brand-500: #f97316;
-  --color-brand-600: #ea580c;
-  --color-brand-700: #c2410c;
+  /* Фирменная палитра: белый, чёрный, красный */
+  --color-brand: #bc1e0c; /* акцент: кнопки, цены, ссылки, активные состояния */
+  --color-brand-hover: #9a1809; /* тот же красный, затемнён для :hover */
+  --color-brand-soft: #f9edeb; /* подложки иконок, фон ошибок */
+  --color-ink: #111111; /* текст, шапка, подвал */
+
+  /* Нейтрали */
+  --color-surface: #f5f5f5; /* фон плашек */
+  --color-line: #d2d2d2; /* границы */
+  --color-muted: #6b6b6b; /* вторичный текст: 5,3:1 на белом, 4,9:1 на surface */
+
+  /*
+   * Статусы наличия. Яркий оттенок — для значков, тёмный — для текста:
+   * #16A34A и #B4791A дают на белом 3,3:1 и 3,7:1, а текст требует от 4,5:1.
+   */
+  --color-stock-in: #16a34a;
+  --color-stock-in-text: #15803d; /* 5,0:1 на белом */
+  --color-stock-order: #b4791a;
+  --color-stock-order-text: #8f5f12; /* 5,5:1 на белом */
+
+  /* WhatsApp: фирменный зелёный и тёмный текст на нём (7,4:1) */
+  --color-whatsapp: #25d366;
+  --color-whatsapp-hover: #1fba58;
+  --color-whatsapp-ink: #0a2f18;
+
+  /* Сетка: колонка контента 1312 px, поля по краям — переменная --gutter ниже */
+  --container-content: 82rem;
+
+  /* Скругления */
+  --radius-card: 0.75rem; /* 12 px: карточки, блоки, первый экран */
+  --radius-btn: 0.5rem; /* 8 px: кнопки, поля, бейджи */
 }
 
 @theme inline {
   --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+}
+
+/*
+ * Поля до края экрана. Макет — 1440 px: 64 + 1312 + 64.
+ * На планшете поля 32 px, на телефоне 16 px.
+ */
+:root {
+  --gutter: 1rem;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --gutter: 2rem;
+  }
+}
+
+@media (width >= 75rem) {
+  :root {
+    --gutter: 4rem;
+  }
 }

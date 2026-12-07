@@ -4,9 +4,9 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
-  primary: "bg-brand-500 text-white hover:bg-brand-600",
-  secondary: "bg-neutral-900 text-white hover:bg-neutral-800",
-  outline: "border border-neutral-300 text-neutral-900 hover:bg-neutral-100",
+  primary: "bg-brand text-white hover:bg-brand-hover",
+  secondary: "bg-ink text-white hover:bg-ink/85",
+  outline: "border border-line text-ink hover:border-ink",
   outlineLight: "border border-white/30 text-white hover:bg-white/10",
 } as const;
 
@@ -29,8 +29,8 @@ export function buttonVariants({
   className,
 }: ButtonStyleProps = {}) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-xl font-semibold whitespace-nowrap transition-colors",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-500",
+    "inline-flex items-center justify-center gap-2 rounded-btn font-semibold whitespace-nowrap transition-colors",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand",
     "disabled:pointer-events-none disabled:opacity-60",
     variants[variant],
     sizes[size],

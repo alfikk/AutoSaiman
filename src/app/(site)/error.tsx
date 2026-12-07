@@ -20,7 +20,7 @@ export default function SiteError({
   return (
     <Container className="flex flex-col items-center py-24 text-center">
       <h1 className="text-3xl font-bold tracking-tight">Что-то пошло не так</h1>
-      <p className="mt-4 text-neutral-600">
+      <p className="mt-4 text-muted">
         Попробуйте обновить страницу или зайдите позже.
       </p>
       <Button className="mt-8" onClick={() => retry()}>

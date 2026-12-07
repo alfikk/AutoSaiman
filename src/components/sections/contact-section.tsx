@@ -14,7 +14,7 @@ export function ContactSection(props: ContactSectionProps) {
     {
       label: "Телефон",
       value: (
-        <a href={contacts.phoneHref} className="hover:text-brand-600">
+        <a href={contacts.phoneHref} className="hover:text-brand">
           {contacts.phone}
         </a>
       ),
@@ -22,7 +22,7 @@ export function ContactSection(props: ContactSectionProps) {
     {
       label: "E-mail",
       value: (
-        <a href={`mailto:${contacts.email}`} className="hover:text-brand-600">
+        <a href={`mailto:${contacts.email}`} className="hover:text-brand">
           {contacts.email}
         </a>
       ),
@@ -37,15 +37,15 @@ export function ContactSection(props: ContactSectionProps) {
         <dl className="grid content-start gap-6 lg:col-span-2">
           {items.map((item) => (
             <div key={item.label}>
-              <dt className="text-sm text-neutral-500">{item.label}</dt>
-              <dd className="mt-1 text-lg font-semibold text-neutral-900">
+              <dt className="text-sm text-muted">{item.label}</dt>
+              <dd className="mt-1 text-lg font-semibold text-ink">
                 {item.value}
               </dd>
             </div>
           ))}
         </dl>
 
-        <div className="rounded-2xl bg-white p-6 shadow-sm ring-1 ring-neutral-200 sm:p-8 lg:col-span-3">
+        <div className="rounded-card bg-white p-6 ring-1 ring-line sm:p-8 lg:col-span-3">
           <LeadForm />
         </div>
       </div>
