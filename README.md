@@ -1,4 +1,4 @@
-# Auto Saiman
+# AutoSaiman
 
 Сайт на Next.js (App Router) + TypeScript + Tailwind CSS.
 Сейчас — лендинг; структура рассчитана на рост до многостраничного сайта с бэкендом.
@@ -86,6 +86,7 @@ src/
 
 - Тексты-заглушки: `src/content/home.ts`
 - Контакты и описание: `src/config/site.ts`
-- Логотип (`src/components/layout/logo.tsx`), favicon (`src/app/favicon.ico`)
+- Логотип: SVG от заказчика вместо PNG в `src/assets/brand/` (`logo.png` и `logo-on-dark.png` для тёмного фона)
+- Значки сайта: `src/app/favicon.ico`, `icon.png`, `apple-icon.png` — сейчас временный знак «AS» в фирменном красном
 - Отправка заявок (БД / Telegram / CRM): `src/features/leads/service.ts`
 - `NEXT_PUBLIC_SITE_URL` в окружении продакшена
