@@ -4,16 +4,21 @@ import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 const variants = {
+  /** Основное действие: «Подобрать», «Отправить заявку». */
   primary: "bg-brand text-white hover:bg-brand-hover",
-  secondary: "bg-ink text-white hover:bg-ink/85",
-  outline: "border border-line text-ink hover:border-ink",
-  outlineLight: "border border-white/30 text-white hover:bg-white/10",
+  /** Второе действие на светлом фоне. */
+  dark: "bg-ink text-white hover:bg-ink/85",
+  outline: "border border-line bg-white text-ink hover:border-ink",
+  /** Второе действие на тёмном фоне или фото. */
+  outlineLight: "border border-white/40 text-white hover:bg-white/10",
+  whatsapp: "bg-whatsapp text-whatsapp-ink hover:bg-whatsapp-hover",
 } as const;
 
 const sizes = {
-  sm: "h-9 px-4 text-sm",
-  md: "h-11 px-5 text-sm",
-  lg: "h-13 px-7 text-base",
+  /** 40 px — кнопки в карточках и первом экране, как в макете. */
+  sm: "h-10 px-4 text-sm",
+  /** 50 px — стандартная кнопка сайта. */
+  md: "h-12.5 px-6 text-base",
 } as const;
 
 type ButtonStyleProps = {
@@ -22,7 +27,7 @@ type ButtonStyleProps = {
   className?: string;
 };
 
-/** Классы кнопки — для случаев, когда нужен не `<button>` и не `<Link>` (например, `<a href="tel:">`). */
+/** Классы кнопки — для случаев, когда нужен не `<button>` и не `<Link>` (например, `<a href="https://wa.me/…">`). */
 export function buttonVariants({
   variant = "primary",
   size = "md",

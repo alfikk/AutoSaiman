@@ -1,3 +1,4 @@
+import { NamedIcon } from "@/components/ui/icons";
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
 import type { FeatureItem } from "@/types/common";
@@ -12,28 +13,41 @@ export type FeatureGridProps = SectionHeadingProps & {
   id?: string;
   items: FeatureItem[];
   columns?: keyof typeof columnClasses;
-  className?: string;
 };
 
-/** Сетка карточек: услуги, преимущества и т.п. */
+/**
+ * Сетка карточек: услуги, преимущества и т.п. С `align="center"` и иконками —
+ * как блок «Почему AutoSaiman» в макете: иконка на красной подложке, текст по центру.
+ */
 export function FeatureGrid({
   items,
   columns = 3,
+  align,
   className,
   ...sectionProps
 }: FeatureGridProps) {
+  const centered = align === "center";
+
   return (
-    <Section className={className} {...sectionProps}>
-      <ul className={cn("grid gap-6", columnClasses[columns])}>
+    <Section className={className} align={align} {...sectionProps}>
+      <ul className={cn("grid gap-8", columnClasses[columns])}>
         {items.map((item) => (
           <li
             key={item.title}
-            className="rounded-card border border-line bg-white p-6 transition-shadow hover:shadow-md"
+            className={cn(
+              "flex flex-col rounded-card border border-line bg-white px-6 py-7",
+              centered && "items-center text-center",
+            )}
           >
-            <h3 className="font-heading text-lg font-semibold text-ink">
+            {item.icon ? (
+              <span className="mb-4 flex size-17 items-center justify-center rounded-2xl bg-brand-soft text-brand">
+                <NamedIcon name={item.icon} className="size-8.5" />
+              </span>
+            ) : null}
+            <h3 className="font-heading text-xl/7 font-semibold text-ink">
               {item.title}
             </h3>
-            <p className="mt-2 text-muted">{item.description}</p>
+            <p className="mt-2 text-sm/5.5 text-muted">{item.description}</p>
           </li>
         ))}
       </ul>

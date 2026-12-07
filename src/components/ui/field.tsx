@@ -3,20 +3,22 @@ import type { ComponentProps, ReactNode } from "react";
 import { cn } from "@/lib/utils";
 
 const controlClassName = cn(
-  "w-full rounded-btn border border-line bg-white px-4 py-3 text-base text-ink",
+  "w-full rounded-btn border border-line bg-white px-3.5 text-base text-ink",
   "transition-colors placeholder:text-muted",
   "focus:border-brand focus:ring-3 focus:ring-brand-soft focus:outline-none",
   "aria-invalid:border-brand aria-invalid:bg-brand-soft",
 );
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(controlClassName, className)} {...props} />;
+  return (
+    <input className={cn(controlClassName, "h-12", className)} {...props} />
+  );
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
   return (
     <textarea
-      className={cn(controlClassName, "min-h-28 resize-y", className)}
+      className={cn(controlClassName, "min-h-28 resize-y py-3", className)}
       {...props}
     />
   );

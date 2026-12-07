@@ -64,7 +64,7 @@ export function LeadForm({ className }: { className?: string }) {
       </Field>
 
       <div className="grid gap-3">
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? "Отправляем…" : "Отправить заявку"}
         </Button>
         <p className="text-xs text-muted">

@@ -35,15 +35,9 @@ export function Hero({
           </p>
 
           <div className="mt-10 flex flex-col gap-3 sm:flex-row">
-            <ButtonLink href={primaryCta.href} size="lg">
-              {primaryCta.label}
-            </ButtonLink>
+            <ButtonLink href={primaryCta.href}>{primaryCta.label}</ButtonLink>
             {secondaryCta ? (
-              <ButtonLink
-                href={secondaryCta.href}
-                size="lg"
-                variant="outlineLight"
-              >
+              <ButtonLink href={secondaryCta.href} variant="outlineLight">
                 {secondaryCta.label}
               </ButtonLink>
             ) : null}
