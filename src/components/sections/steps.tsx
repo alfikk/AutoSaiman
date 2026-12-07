@@ -17,7 +17,7 @@ export function Steps({ steps, ...sectionProps }: StepsProps) {
             <span className="flex size-12 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">
               {index + 1}
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-ink">
+            <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
               {step.title}
             </h3>
             <p className="mt-2 text-muted">{step.description}</p>

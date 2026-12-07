@@ -30,7 +30,9 @@ export function FeatureGrid({
             key={item.title}
             className="rounded-card border border-line bg-white p-6 transition-shadow hover:shadow-md"
           >
-            <h3 className="text-lg font-semibold text-ink">{item.title}</h3>
+            <h3 className="font-heading text-lg font-semibold text-ink">
+              {item.title}
+            </h3>
             <p className="mt-2 text-muted">{item.description}</p>
           </li>
         ))}

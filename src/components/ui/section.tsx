@@ -37,7 +37,7 @@ export function Section({
                 {eyebrow}
               </p>
             ) : null}
-            <h2 className="mt-2 text-3xl font-bold tracking-tight text-balance sm:text-4xl">
+            <h2 className="mt-2 font-heading text-3xl font-semibold text-balance sm:text-4xl">
               {title}
             </h2>
             {description ? (

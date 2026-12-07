@@ -39,8 +39,15 @@
   --radius-btn: 0.5rem; /* 8 px: кнопки, поля, бейджи */
 }
 
+/*
+ * Шрифты (подключены в src/app/fonts.ts): текст — Inter, заголовки — Poppins,
+ * кириллицу в заголовках подхватывает Montserrat. Утилиты: font-sans, font-heading.
+ */
 @theme inline {
-  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-heading:
+    var(--font-poppins), var(--font-montserrat), ui-sans-serif, system-ui,
+    sans-serif;
 }
 
 /*

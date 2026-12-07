@@ -27,7 +27,7 @@ export function Hero({
 
       <Container className="relative py-20 sm:py-28 lg:py-32">
         <div className="max-w-3xl">
-          <h1 className="text-4xl font-bold tracking-tight text-balance sm:text-5xl lg:text-6xl">
+          <h1 className="font-heading text-4xl font-semibold text-balance sm:text-5xl lg:text-6xl">
             {title}
           </h1>
           <p className="mt-6 text-lg text-pretty text-white/80 sm:text-xl">
