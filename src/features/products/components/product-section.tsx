@@ -28,7 +28,12 @@ export function ProductSection({
       description={group.description}
       className={className}
     >
-      <ul className="-mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-8">
+      {/*
+        relative обязателен: без него скрытые подписи кнопок (sr-only, position:
+        absolute) отсчитываются от секции, лента их не обрезает, и на телефоне
+        вся страница прокручивается вбок до ширины ленты.
+      */}
+      <ul className="relative -mx-(--gutter) flex snap-x snap-mandatory scroll-px-(--gutter) gap-4 overflow-x-auto px-(--gutter) pb-3 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-6 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4 lg:gap-8">
         {group.items.map((product) => (
           <li
             key={product.name}
