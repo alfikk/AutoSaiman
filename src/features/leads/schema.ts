@@ -76,11 +76,11 @@ export const leadSchema = z.object({
   part: optionalText(40),
   description: optionalText(1000),
   name: z
-    .string()
+    .string({ error: "Напишите, как к вам обращаться" })
     .trim()
     .min(2, "Напишите, как к вам обращаться")
     .max(60, "Не более 60 символов"),
-  phone: z.string().transform((value, ctx) => {
+  phone: z.string({ error: "Укажите телефон" }).transform((value, ctx) => {
     const phone = normalizePhone(value);
     if (!phone) {
       ctx.addIssue({
@@ -92,7 +92,7 @@ export const leadSchema = z.object({
     return phone;
   }),
   city: z
-    .string()
+    .string({ error: "Укажите город — от него зависит доставка" })
     .trim()
     .min(2, "Укажите город — от него зависит доставка")
     .max(60, "Не более 60 символов"),
