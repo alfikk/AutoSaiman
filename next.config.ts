@@ -108,6 +108,13 @@ const nextConfig: NextConfig = {
   typedRoutes: true,
   poweredByHeader: false,
   images: {
+    // AVIF легче WebP примерно на пятую часть; браузеры без него получат WebP
+    formats: ["image/avif", "image/webp"],
+    // Без 3840: исходники фото уже, а 2048 хватает экрану 1024 px с ретиной.
+    // Меньше вариантов — меньше обработок картинок на Vercel.
+    deviceSizes: [640, 750, 828, 1080, 1200, 1920, 2048],
+    // Обработанная копия хранится месяц. Заменяя фото, давайте файлу новое имя
+    minimumCacheTTL: 2_678_400,
     // Обложки роликов YouTube для блока видео
     remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
   },
