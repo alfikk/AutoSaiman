@@ -3,16 +3,23 @@ import { Fragment } from "react";
 
 import { BrandStrip } from "@/components/sections/brand-strip";
 import { ContactSection } from "@/components/sections/contact-section";
+import { FactStrip } from "@/components/sections/fact-strip";
+import { FaqSection } from "@/components/sections/faq-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
+import { ReviewsSection } from "@/components/sections/reviews-section";
+import { ServicesSection } from "@/components/sections/services-section";
 import { Steps } from "@/components/sections/steps";
+import { VideoSection } from "@/components/sections/video-section";
 import { budgetContent } from "@/content/budget";
 import { categoriesContent } from "@/content/categories";
+import { faqContent } from "@/content/faq";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
 import { requestCta, siteConfig } from "@/config/site";
 import { QuickPick } from "@/features/leads/components/quick-pick";
+import { whatsappMessageUrl } from "@/lib/whatsapp";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
@@ -24,7 +31,7 @@ export const metadata: Metadata = {
 // id секций совпадают с якорями в `mainNav` (src/config/site.ts)
 export default function HomePage() {
   const productGroups = productsContent.groups.filter((group) => !group.hidden);
-  const { hero, why, process, contacts } = homeContent;
+  const { hero, why, process, video, reviews, contacts } = homeContent;
 
   return (
     <>
@@ -56,6 +63,15 @@ export default function HomePage() {
           {group.id === "new" ? <BudgetSection {...budgetContent} /> : null}
         </Fragment>
       ))}
+      {/* Видео скрыто полем hidden, пока заказчик не даст ссылку на ролик */}
+      {!video.hidden && video.youtubeId ? (
+        <VideoSection
+          id="video"
+          title={video.title}
+          description={video.description}
+          youtubeId={video.youtubeId}
+        />
+      ) : null}
       <FeatureGrid
         id="why"
         columns={4}
@@ -63,16 +79,33 @@ export default function HomePage() {
         className="bg-surface"
         title={why.title}
         description={why.description}
+        intro={<FactStrip facts={why.facts} />}
         items={why.items}
       />
-      <FeatureGrid
-        id="services"
-        title={servicesContent.title}
-        description={servicesContent.description}
-        items={servicesContent.items.filter((service) => !service.hidden)}
+      <ServicesSection id="services" {...servicesContent} />
+      <Steps
+        id="process"
+        className="bg-surface"
+        title={process.title}
+        description={process.description}
+        steps={process.steps}
+        cta={
+          process.cta
+            ? { label: process.cta, href: whatsappMessageUrl("general") }
+            : undefined
+        }
       />
-      <Steps id="process" className="bg-surface" {...process} />
-      <ContactSection id="contacts" {...contacts} />
+      {/* Отзывы скрыты, пока нет трёх реальных — схема не даст включить меньше */}
+      {!reviews.hidden ? (
+        <ReviewsSection
+          id="reviews"
+          title={reviews.title}
+          description={reviews.description}
+          items={reviews.items}
+        />
+      ) : null}
+      <FaqSection id="faq" {...faqContent} />
+      <ContactSection id="contacts" className="bg-surface" {...contacts} />
     </>
   );
 }

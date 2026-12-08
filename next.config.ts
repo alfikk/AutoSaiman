@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
   // ссылок, когда страниц станет много.
   typedRoutes: true,
   poweredByHeader: false,
+  images: {
+    // Обложки роликов YouTube для блока видео
+    remotePatterns: [new URL("https://i.ytimg.com/vi/**")],
+  },
   turbopack: {
     rules: {
       "*.css": {

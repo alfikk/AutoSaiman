@@ -14,6 +14,7 @@ import {
 } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
 import { StockStatus } from "@/components/ui/stock-status";
+import { ReviewCard } from "@/components/sections/reviews-section";
 import { ProductCard } from "@/features/products/components/product-card";
 import type { Product } from "@/features/products/schema";
 import { whatsappUrl } from "@/lib/whatsapp";
@@ -213,6 +214,26 @@ export default function StyleguidePage() {
             </li>
           ))}
         </ul>
+      </Block>
+
+      <Block title="Карточка отзыва">
+        <p className="mb-4 max-w-2xl text-sm text-muted">
+          Блок отзывов на главной выключен, пока нет трёх реальных отзывов. Так
+          будет выглядеть карточка; данные ниже — образец заполнения.
+        </p>
+        <div className="max-w-sm">
+          <ReviewCard
+            review={{
+              name: "Имя клиента",
+              city: "Город",
+              date: "2026-11-30",
+              rating: 5,
+              text: "Текст отзыва переносится из источника без правок.",
+              source: "2gis",
+              url: "https://2gis.kz/almaty/geo/70000001100557269",
+            }}
+          />
+        </div>
       </Block>
 
       <Block title="Заголовок секции">

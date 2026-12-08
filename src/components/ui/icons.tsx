@@ -148,6 +148,29 @@ export function ShieldIcon(props: IconProps) {
   );
 }
 
+/* ---------- Услуги ---------- */
+
+export function WrenchIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M14.7 6.3a4 4 0 0 0 5 5l-9.4 9.4a2.1 2.1 0 0 1-3-3Z" />
+      <path d="M14.7 6.3 17.5 3.5a5 5 0 0 1 3 3l-2.8 2.8" />
+    </Icon>
+  );
+}
+
+/** Автомобиль сбоку: рестайлинг «под ключ». */
+export function CarIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M3 16.5V13l2-4.5A2 2 0 0 1 6.8 7.3h8.4a2 2 0 0 1 1.6.8L20 12l1 1.5v3H3Z" />
+      <path d="M5 12h14" />
+      <circle cx="7.5" cy="16.5" r="2" />
+      <circle cx="16.5" cy="16.5" r="2" />
+    </Icon>
+  );
+}
+
 /* ---------- Мессенджеры и медиа ---------- */
 
 export function WhatsAppIcon(props: IconProps) {
@@ -184,6 +207,15 @@ export function TikTokIcon(props: IconProps) {
     <Icon strokeWidth={1.9} {...props}>
       <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
       <path d="M14 3c.4 2.6 2.2 4.3 5 4.5" />
+    </Icon>
+  );
+}
+
+/** Залитая звезда для оценки в отзыве. */
+export function StarIcon(props: IconProps) {
+  return (
+    <Icon fill="currentColor" stroke="none" {...props}>
+      <path d="m12 2.8 2.8 5.8 6.3.9-4.6 4.4 1.1 6.3L12 17.2l-5.6 3 1.1-6.3-4.6-4.4 6.3-.9Z" />
     </Icon>
   );
 }
@@ -273,6 +305,8 @@ export const icons = {
   vin: VinIcon,
   truck: TruckIcon,
   shield: ShieldIcon,
+  wrench: WrenchIcon,
+  car: CarIcon,
   whatsapp: WhatsAppIcon,
 } satisfies Record<string, ComponentType<IconProps>>;
 
