@@ -44,59 +44,75 @@ export const branchSchema = z.strictObject({
     .optional(),
 });
 
-export const siteFileSchema = z.strictObject({
-  name: text,
-  /** Заголовок главной в поиске и вкладке: до 60 символов (ТЗ, раздел 9). */
-  title: z.string().trim().min(10).max(60),
-  /** Описание для поисковиков: до 160 символов. */
-  description: z.string().trim().min(50).max(160),
-  /** Строка в подвале. */
-  tagline: text,
-  /** Марки, с которыми работаем: первый экран, полоса марок, форма подбора. */
-  brands: z.array(text).min(1),
-  /** Список деталей в быстром подборе и форме заявки. */
-  parts: z.array(text).min(2),
-  /** Номер WhatsApp: 11 цифр без «+», как его ждёт wa.me. */
-  whatsapp: z
-    .string()
-    .regex(/^7\d{10}$/, "11 цифр без +, начиная с 7: 77089740484"),
-  /**
-   * Тексты сообщений в WhatsApp по шаблонам раздела 7 ТЗ. Метки в фигурных
-   * скобках подставляются из формы; пустое поле становится «…».
-   */
-  messages: z.strictObject({
-    /** Общая кнопка WhatsApp: шапка, подвал, контакты, плавающая кнопка. */
-    general: text,
-    /** Быстрый подбор на первом экране. */
-    pick: text.refine(
-      (value) =>
-        ["{brand}", "{model}", "{year}", "{part}"].every((label) =>
-          value.includes(label),
-        ),
-      "нужны метки {brand}, {model}, {year} и {part}",
-    ),
-    /** Кнопка «Узнать стоимость» в услугах. */
-    service: z
+export const siteFileSchema = z
+  .strictObject({
+    name: text,
+    /** Заголовок главной в поиске и вкладке: до 60 символов (ТЗ, раздел 9). */
+    title: z.string().trim().min(10).max(60),
+    /** Описание для поисковиков: до 160 символов. */
+    description: z.string().trim().min(50).max(160),
+    /** Строка в подвале. */
+    tagline: text,
+    /** Марки, с которыми работаем: первый экран, полоса марок, форма подбора. */
+    brands: z.array(text).min(1),
+    /**
+     * Модели для быстрого подбора на первом экране: `"Toyota": ["Camry", …]`.
+     * Ключи — ровно те же марки, что в `brands`.
+     */
+    models: z.record(text, z.array(text).min(1)),
+    /** Список деталей в быстром подборе и форме заявки. */
+    parts: z.array(text).min(2),
+    /** Номер WhatsApp: 11 цифр без «+», как его ждёт wa.me. */
+    whatsapp: z
       .string()
-      .includes("{service}", { message: "нужна метка {service}" }),
-  }),
-  /** Телефон для звонков. Пока не задан, ссылки «Позвонить» на сайте нет. */
-  phone: phone.optional(),
-  email: z.email().optional(),
-  socials: z.array(socialSchema).min(1),
-  /** Kolesa.kz, Ozon и другие площадки. */
-  marketplaces: z
-    .array(z.strictObject({ label: text, url: httpsUrl }))
-    .default([]),
-  branches: z.array(branchSchema).min(1),
-  /** Реквизиты для подвала: выводятся, когда заполнены. */
-  legal: z
-    .strictObject({
-      company: text,
-      bin: z.string().regex(/^\d{12}$/, "БИН — 12 цифр"),
-    })
-    .optional(),
-});
+      .regex(/^7\d{10}$/, "11 цифр без +, начиная с 7: 77089740484"),
+    /**
+     * Тексты сообщений в WhatsApp по шаблонам раздела 7 ТЗ. Метки в фигурных
+     * скобках подставляются из формы; пустое поле становится «…».
+     */
+    messages: z.strictObject({
+      /** Общая кнопка WhatsApp: шапка, подвал, контакты, плавающая кнопка. */
+      general: text,
+      /** Быстрый подбор на первом экране. */
+      pick: text.refine(
+        (value) =>
+          ["{brand}", "{model}", "{part}"].every((label) =>
+            value.includes(label),
+          ),
+        "нужны метки {brand}, {model} и {part}",
+      ),
+      /** Кнопка «Узнать стоимость» в услугах. */
+      service: z
+        .string()
+        .includes("{service}", { message: "нужна метка {service}" }),
+    }),
+    /** Телефон для звонков. Пока не задан, ссылки «Позвонить» на сайте нет. */
+    phone: phone.optional(),
+    email: z.email().optional(),
+    socials: z.array(socialSchema).min(1),
+    /** Kolesa.kz, Ozon и другие площадки. */
+    marketplaces: z
+      .array(z.strictObject({ label: text, url: httpsUrl }))
+      .default([]),
+    branches: z.array(branchSchema).min(1),
+    /** Реквизиты для подвала: выводятся, когда заполнены. */
+    legal: z
+      .strictObject({
+        company: text,
+        bin: z.string().regex(/^\d{12}$/, "БИН — 12 цифр"),
+      })
+      .optional(),
+  })
+  .refine(
+    (site) =>
+      site.brands.length === Object.keys(site.models).length &&
+      site.brands.every((brand) => brand in site.models),
+    {
+      message:
+        "в models нужен список для каждой марки из brands, и только для них",
+      path: ["models"],
+    },
+  );
 
 export type SiteContent = z.output<typeof siteFileSchema>;
 export type Social = z.output<typeof socialSchema>;
@@ -142,8 +158,8 @@ export const homeFileSchema = z.strictObject({
         /^\/images\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/,
         "нужен путь вида /images/hero.jpg",
       ),
-    /** Быстрый подбор: подпись кнопки и ссылка на полную форму под ней. */
-    pick: z.strictObject({ submit: text, vinLink: text }),
+    /** Быстрый подбор: подпись кнопки. */
+    pick: z.strictObject({ submit: text }),
   }),
   brands: z.strictObject({ title: text }),
   why: z.strictObject({

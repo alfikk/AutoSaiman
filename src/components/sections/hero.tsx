@@ -8,42 +8,46 @@ export type HeroProps = {
   subtitle: string;
   /** Фон из `public/images/`. Фото декоративное, поэтому без alt. */
   image: string;
-  /** Под заголовком: форма быстрого подбора. */
+  /** Под подзаголовком: форма быстрого подбора. */
   children?: ReactNode;
 };
 
 /**
- * Первый экран (ТЗ, блок 3): фото на всю ширину, 640 px на компьютере, H1 и подзаголовок.
- * Фото — кандидат на LCP, поэтому грузится с `preload`. Слева затемнение,
- * чтобы белый текст читался на любом снимке.
+ * Первый экран по макету: карточка 1312 × 640 со скруглением 12 px
+ * в 12 px под шапкой, текст по центру. На телефоне высота по содержимому.
+ * Фото — кандидат на LCP, поэтому грузится с `preload`.
+ * Затемнение лёгкое: снимок и так ночной (средняя яркость 25 из 255),
+ * слой нужен только светлому проёму ворот за текстом.
  */
 export function Hero({ title, subtitle, image, children }: HeroProps) {
   return (
-    <section className="relative isolate overflow-hidden bg-ink text-white">
-      <Image
-        src={image}
-        alt=""
-        fill
-        preload
-        sizes="100vw"
-        className="-z-20 object-cover object-[65%_center]"
-      />
-      <div
-        aria-hidden="true"
-        className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 via-ink/70 to-ink/25 max-lg:bg-ink/70"
-      />
+    <section className="pt-3">
+      <Container>
+        <div className="relative isolate grid place-items-center overflow-hidden rounded-card bg-ink py-12 text-center text-white md:min-h-160">
+          <Image
+            src={image}
+            alt=""
+            fill
+            preload
+            sizes="(min-width: 1440px) 1312px, 100vw"
+            className="object-cover"
+          />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-linear-to-b from-black/25 via-black/15 via-55% to-black/30"
+          />
 
-      {/* Container — box-content: 512 px + отступы 64 + 64 = 640 px по макету */}
-      <Container className="flex flex-col justify-center py-14 sm:py-20 lg:min-h-128 lg:py-16">
-        <div className="max-w-2xl">
-          <h1 className="font-heading text-[2rem]/tight font-medium text-balance sm:text-[2.5rem]/tight">
-            {title}
-          </h1>
-          <p className="mt-4 max-w-xl text-lg text-pretty text-white/85">
-            {subtitle}
-          </p>
+          <div className="relative w-full max-w-225 px-6">
+            {/* Тень под буквами — для светлого проёма ворот за подзаголовком */}
+            <h1 className="mb-3 font-heading text-[1.75rem]/[1.2] font-medium text-balance text-shadow-hero md:text-[2.5rem]/[1.2]">
+              {title}
+            </h1>
+            <p className="mb-8 text-lg/6 text-pretty text-shadow-hero">
+              {subtitle}
+            </p>
+            {children}
+          </div>
         </div>
-        {children ? <div className="mt-8 lg:mt-10">{children}</div> : null}
       </Container>
     </section>
   );

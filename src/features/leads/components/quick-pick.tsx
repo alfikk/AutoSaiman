@@ -1,41 +1,57 @@
 "use client";
 
-import Link from "next/link";
-import type { FormEvent } from "react";
+import { useState, type ChangeEvent, type FormEvent } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
-import { Field, Input, Select } from "@/components/ui/field";
-import { ArrowRightIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { PillSelect } from "@/components/ui/field";
 import { fillTemplate, waLink } from "@/lib/wa-link";
-import type { LinkItem } from "@/types/common";
 
 type QuickPickProps = {
   brands: string[];
+  /** Модели по маркам из `site.json`: `{ Toyota: ["Camry", …] }`. */
+  models: Record<string, string[]>;
   parts: string[];
   /** Номер WhatsApp из `site.json`, 11 цифр. */
   whatsapp: string;
-  /** Шаблон `messages.pick` с метками {brand}, {model}, {year}, {part}. */
+  /** Шаблон `messages.pick` с метками {brand}, {model}, {part}. */
   template: string;
   submitLabel: string;
-  /** Ссылка под формой: «Нет подбора? Отправьте VIN» → полная форма. */
-  fallback: LinkItem;
 };
 
-const fields = ["brand", "model", "year", "part"] as const;
+const fields = ["brand", "model", "part"] as const;
+const OTHER_MODEL = "Другая модель";
 
 /**
- * Быстрый подбор на первом экране (ТЗ, блок 3): марка, модель, год, деталь.
+ * Быстрый подбор на первом экране по макету: марка, модель, запчасть и кнопка.
  * «Подобрать» открывает WhatsApp с заполненным текстом; пустые поля в нём — «…».
- * Без JavaScript форма всё равно открывает чат, только без текста.
+ * Пока марка не выбрана, модели сгруппированы по маркам; выбор модели
+ * подставляет её марку. Без JavaScript форма всё равно открывает чат, только без текста.
  */
 export function QuickPick({
   brands,
+  models,
   parts,
   whatsapp,
   template,
   submitLabel,
-  fallback,
 }: QuickPickProps) {
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+
+  function handleBrandChange(event: ChangeEvent<HTMLSelectElement>) {
+    setBrand(event.target.value);
+    setModel("");
+  }
+
+  function handleModelChange(event: ChangeEvent<HTMLSelectElement>) {
+    const value = event.target.value;
+    setModel(value);
+    if (!brand) {
+      const owner = brands.find((name) => models[name]?.includes(value));
+      if (owner) setBrand(owner);
+    }
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const data = new FormData(event.currentTarget);
@@ -50,73 +66,73 @@ export function QuickPick({
   }
 
   return (
-    <div>
-      <form
-        action={waLink(whatsapp)}
-        method="get"
-        target="_blank"
-        onSubmit={handleSubmit}
-        aria-label="Быстрый подбор детали"
-        className="grid gap-3 rounded-card bg-white p-4 text-ink shadow-xl sm:grid-cols-2 sm:p-5 lg:max-w-5xl lg:grid-cols-[1fr_1fr_0.7fr_1fr_auto] lg:items-end"
+    <form
+      action={waLink(whatsapp)}
+      method="get"
+      target="_blank"
+      onSubmit={handleSubmit}
+      aria-label="Быстрый подбор детали"
+      className="flex flex-col gap-4 md:flex-row md:items-center md:justify-center"
+    >
+      <PillSelect
+        id="pick-brand"
+        name="brand"
+        label="Марка"
+        value={brand}
+        onChange={handleBrandChange}
       >
-        <Field id="pick-brand" name="brand" label="Марка">
-          {(props) => (
-            <Select {...props} defaultValue="">
-              <option value="">Выберите марку</option>
-              {brands.map((brand) => (
-                <option key={brand}>{brand}</option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <Field id="pick-model" name="model" label="Модель">
-          {(props) => (
-            <Input {...props} placeholder="Camry, RX 350…" autoComplete="off" />
-          )}
-        </Field>
-        <Field id="pick-year" name="year" label="Год">
-          {(props) => (
-            <Input
-              {...props}
-              inputMode="numeric"
-              maxLength={4}
-              pattern="(19|20)[0-9]{2}"
-              title="Год из четырёх цифр, например 2018"
-              placeholder="2018"
-              autoComplete="off"
-            />
-          )}
-        </Field>
-        <Field id="pick-part" name="part" label="Деталь">
-          {(props) => (
-            <Select {...props} defaultValue="">
-              <option value="">Выберите деталь</option>
-              {parts.map((part) => (
-                <option key={part}>{part}</option>
-              ))}
-            </Select>
-          )}
-        </Field>
-        <button
-          type="submit"
-          data-track="whatsapp"
-          data-track-block="hero"
-          className={buttonVariants({
-            className: "w-full sm:col-span-2 lg:col-span-1 lg:h-12",
-          })}
-        >
-          <WhatsAppIcon className="size-5" />
-          {submitLabel}
-        </button>
-      </form>
+        <option value="" hidden>
+          Марка
+        </option>
+        {brands.map((name) => (
+          <option key={name}>{name}</option>
+        ))}
+      </PillSelect>
 
-      <Link
-        href={fallback.href}
-        className="mt-4 inline-flex items-center gap-2 font-medium text-white underline decoration-white/40 underline-offset-4 transition-colors hover:decoration-white"
+      <PillSelect
+        id="pick-model"
+        name="model"
+        label="Модель"
+        value={model}
+        onChange={handleModelChange}
       >
-        {fallback.label}
-        <ArrowRightIcon className="size-4" />
-      </Link>
-    </div>
+        <option value="" hidden>
+          Модель
+        </option>
+        {brand
+          ? (models[brand] ?? []).map((name) => (
+              <option key={name}>{name}</option>
+            ))
+          : brands.map((name) => (
+              <optgroup key={name} label={name}>
+                {(models[name] ?? []).map((item) => (
+                  <option key={item}>{item}</option>
+                ))}
+              </optgroup>
+            ))}
+        <option>{OTHER_MODEL}</option>
+      </PillSelect>
+
+      <PillSelect id="pick-part" name="part" label="Запчасть" defaultValue="">
+        <option value="" hidden>
+          Запчасть
+        </option>
+        {parts.map((part) => (
+          <option key={part}>{part}</option>
+        ))}
+      </PillSelect>
+
+      <button
+        type="submit"
+        data-track="whatsapp"
+        data-track-block="hero"
+        className={buttonVariants({
+          size: "sm",
+          className: "rounded-full px-6 font-medium",
+        })}
+      >
+        {submitLabel}
+      </button>
+    </form>
   );
 }

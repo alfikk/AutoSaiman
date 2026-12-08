@@ -53,6 +53,9 @@
   --text-title: 2rem;
   --text-title--line-height: 3rem;
 
+  /* Тень под белым текстом на фото первого экрана */
+  --text-shadow-hero: 0 1px 2px rgb(0 0 0 / 0.5), 0 0 16px rgb(0 0 0 / 0.55);
+
   /* Тень карточки при наведении */
   --shadow-card-hover: 0 14px 34px rgb(0 0 0 / 0.1);
 }
