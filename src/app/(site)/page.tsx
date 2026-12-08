@@ -4,12 +4,14 @@ import { Fragment } from "react";
 import { BrandStrip } from "@/components/sections/brand-strip";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FactStrip } from "@/components/sections/fact-strip";
+import { FaqSection } from "@/components/sections/faq-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
 import { ServicesSection } from "@/components/sections/services-section";
 import { Steps } from "@/components/sections/steps";
 import { budgetContent } from "@/content/budget";
 import { categoriesContent } from "@/content/categories";
+import { faqContent } from "@/content/faq";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
@@ -82,7 +84,8 @@ export default function HomePage() {
             : undefined
         }
       />
-      <ContactSection id="contacts" {...contacts} />
+      <FaqSection id="faq" {...faqContent} />
+      <ContactSection id="contacts" className="bg-surface" {...contacts} />
     </>
   );
 }
