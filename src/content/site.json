@@ -65,7 +65,8 @@
     {
       "name": "AutoSaiman, Алматы",
       "city": "Алматы",
-      "mapUrl": "https://2gis.kz/almaty/geo/70000001100557269"
+      "mapUrl": "https://2gis.kz/almaty/geo/70000001100557269",
+      "location": { "lat": 43.239113, "lon": 76.821533 }
     }
   ]
 }
