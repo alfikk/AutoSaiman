@@ -1,9 +1,13 @@
 import type { MetadataRoute } from "next";
 
 import { siteConfig } from "@/config/site";
+import { privacyContent } from "@/content/privacy";
 
-/** Статические страницы. Динамические (каталог, статьи) — добавлять сюда из БД. */
-const staticRoutes = ["/"];
+/**
+ * Статические страницы. Динамические (каталог, статьи) — добавлять сюда из БД.
+ * Политика попадает в sitemap, когда юрист утвердит текст (draft: false).
+ */
+const staticRoutes = ["/", ...(privacyContent.draft ? [] : ["/privacy"])];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return staticRoutes.map((route) => ({
