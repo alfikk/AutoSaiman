@@ -5,18 +5,30 @@ import { siteConfig } from "@/config/site";
 import { fontVariables } from "./fonts";
 import "./globals.css";
 
+/**
+ * Метаданные по ТЗ (раздел 9): title до 60 символов, description до 160 —
+ * оба из site.json. Картинка для превью в мессенджерах — файл
+ * `opengraph-image.jpg` рядом (1200×630), её подпись — `opengraph-image.alt.txt`.
+ */
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: siteConfig.name,
+    default: siteConfig.title,
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
+  applicationName: siteConfig.name,
   openGraph: {
     type: "website",
     locale: siteConfig.locale,
     siteName: siteConfig.name,
-    title: siteConfig.name,
+    title: siteConfig.title,
+    description: siteConfig.description,
+    url: "/",
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: siteConfig.title,
     description: siteConfig.description,
   },
 };
