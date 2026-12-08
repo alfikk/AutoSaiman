@@ -9,6 +9,7 @@ import { budgetContent } from "@/content/budget";
 import { categoriesContent } from "@/content/categories";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
+import { servicesContent } from "@/content/services";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
@@ -20,10 +21,18 @@ export const metadata: Metadata = {
 // id секций совпадают с якорями в `mainNav` (src/config/site.ts)
 export default function HomePage() {
   const productGroups = productsContent.groups.filter((group) => !group.hidden);
+  const { hero, why, process, contacts } = homeContent;
 
   return (
     <>
-      <Hero {...homeContent.hero} />
+      <Hero
+        title={hero.title}
+        subtitle={hero.subtitle}
+        primaryCta={{ label: hero.pick.vinLink, href: "/#contacts" }}
+        highlights={why.facts
+          .filter((fact) => !fact.hidden)
+          .map((fact) => `${fact.value} ${fact.label}`)}
+      />
       <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}
       {productGroups.map((group, index) => (
@@ -37,19 +46,23 @@ export default function HomePage() {
           {group.id === "new" ? <BudgetSection {...budgetContent} /> : null}
         </Fragment>
       ))}
-      <FeatureGrid id="services" {...homeContent.services} />
       <FeatureGrid
-        id="advantages"
+        id="why"
         columns={4}
+        align="center"
         className="bg-surface"
-        {...homeContent.advantages}
+        title={why.title}
+        description={why.description}
+        items={why.items}
       />
-      <Steps id="process" {...homeContent.process} />
-      <ContactSection
-        id="contacts"
-        className="bg-surface"
-        {...homeContent.contacts}
+      <FeatureGrid
+        id="services"
+        title={servicesContent.title}
+        description={servicesContent.description}
+        items={servicesContent.items.filter((service) => !service.hidden)}
       />
+      <Steps id="process" className="bg-surface" {...process} />
+      <ContactSection id="contacts" {...contacts} />
     </>
   );
 }
