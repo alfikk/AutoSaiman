@@ -18,10 +18,10 @@ export function Footer() {
   const { contacts } = siteConfig;
 
   return (
-    <footer className="bg-neutral-950 text-neutral-400">
+    <footer className="bg-ink text-white/75">
       <Container className="grid gap-10 py-12 md:grid-cols-3">
         <div>
-          <Logo className="text-white" />
+          <Logo tone="inverse" />
           <p className="mt-4 max-w-xs text-sm">{siteConfig.description}</p>
         </div>
 

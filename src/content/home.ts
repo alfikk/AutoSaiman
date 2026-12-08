@@ -24,7 +24,6 @@ export const homeContent = {
   },
 
   services: {
-    eyebrow: "Услуги",
     title: "Чем мы можем помочь",
     description: "Краткое описание направлений работы компании.",
     items: [
@@ -46,18 +45,21 @@ export const homeContent = {
   },
 
   advantages: {
-    eyebrow: "Преимущества",
+    align: "center",
     title: "Почему выбирают нас",
     items: [
-      { title: "Опыт", description: "Описание преимущества." },
-      { title: "Гарантия", description: "Описание преимущества." },
-      { title: "Сроки", description: "Описание преимущества." },
-      { title: "Цены", description: "Описание преимущества." },
+      { title: "Опыт", description: "Описание преимущества.", icon: "box" },
+      {
+        title: "Гарантия",
+        description: "Описание преимущества.",
+        icon: "shield",
+      },
+      { title: "Сроки", description: "Описание преимущества.", icon: "truck" },
+      { title: "Цены", description: "Описание преимущества.", icon: "tag" },
     ],
   },
 
   process: {
-    eyebrow: "Как мы работаем",
     title: "Четыре простых шага",
     steps: [
       {
@@ -80,7 +82,6 @@ export const homeContent = {
   },
 
   contacts: {
-    eyebrow: "Контакты",
     title: "Оставьте заявку",
     description: "Перезвоним в рабочее время и ответим на все вопросы.",
   },

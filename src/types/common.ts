@@ -1,5 +1,7 @@
 import type { Route } from "next";
 
+import type { IconName } from "@/components/ui/icons";
+
 /** Ссылка с подписью: пункты меню, кнопки-CTA. `href` проверяется typedRoutes. */
 export type LinkItem = {
   label: string;
@@ -10,4 +12,6 @@ export type LinkItem = {
 export type FeatureItem = {
   title: string;
   description: string;
+  /** Иконка по имени из реестра `icons` (src/components/ui/icons.tsx). */
+  icon?: IconName;
 };

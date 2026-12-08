@@ -14,13 +14,13 @@ export function Steps({ steps, ...sectionProps }: StepsProps) {
       <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
         {steps.map((step, index) => (
           <li key={step.title}>
-            <span className="flex size-12 items-center justify-center rounded-full bg-brand-500 text-lg font-bold text-white">
+            <span className="flex size-12 items-center justify-center rounded-full bg-brand text-lg font-bold text-white">
               {index + 1}
             </span>
-            <h3 className="mt-4 text-lg font-semibold text-neutral-900">
+            <h3 className="mt-4 font-heading text-lg font-semibold text-ink">
               {step.title}
             </h3>
-            <p className="mt-2 text-neutral-600">{step.description}</p>
+            <p className="mt-2 text-muted">{step.description}</p>
           </li>
         ))}
       </ol>

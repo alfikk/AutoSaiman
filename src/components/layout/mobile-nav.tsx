@@ -19,7 +19,7 @@ export function MobileNav({ items }: { items: LinkItem[] }) {
         aria-controls="mobile-nav"
         aria-label={open ? "Закрыть меню" : "Открыть меню"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-10 items-center justify-center rounded-lg text-neutral-700 hover:bg-neutral-100"
+        className="inline-flex size-10 items-center justify-center rounded-btn text-ink hover:bg-surface"
       >
         {open ? (
           <CloseIcon className="size-6" />
@@ -32,7 +32,7 @@ export function MobileNav({ items }: { items: LinkItem[] }) {
         <nav
           id="mobile-nav"
           aria-label="Мобильная навигация"
-          className="absolute inset-x-0 top-full border-b border-neutral-200 bg-white shadow-lg"
+          className="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg"
         >
           <ul className="flex flex-col px-4 py-2">
             {items.map((item) => (
@@ -40,14 +40,14 @@ export function MobileNav({ items }: { items: LinkItem[] }) {
                 <Link
                   href={item.href}
                   onClick={close}
-                  className="block py-3 text-base font-medium text-neutral-800"
+                  className="block py-3 text-base font-medium text-ink"
                 >
                   {item.label}
                 </Link>
               </li>
             ))}
           </ul>
-          <div className="border-t border-neutral-200 p-4">
+          <div className="border-t border-line p-4">
             <Link
               href="/#contacts"
               onClick={close}

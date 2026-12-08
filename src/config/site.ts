@@ -6,9 +6,8 @@ import type { LinkItem } from "@/types/common";
  * Используются в шапке, подвале, metadata, sitemap и robots.
  */
 export const siteConfig = {
-  name: "Auto Saiman",
-  description:
-    "Auto Saiman — автотовары и обслуживание автомобилей в Казахстане.", // TODO: реальное описание
+  name: "AutoSaiman",
+  description: "AutoSaiman — кузовные автозапчасти в Алматы.", // TODO: текст из ТЗ, этап 3
   url: env.NEXT_PUBLIC_SITE_URL,
   locale: "ru_KZ",
   // TODO: заменить на реальные контакты

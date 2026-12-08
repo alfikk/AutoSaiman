@@ -64,10 +64,10 @@ export function LeadForm({ className }: { className?: string }) {
       </Field>
 
       <div className="grid gap-3">
-        <Button type="submit" size="lg" disabled={pending}>
+        <Button type="submit" disabled={pending}>
           {pending ? "Отправляем…" : "Отправить заявку"}
         </Button>
-        <p className="text-xs text-neutral-500">
+        <p className="text-xs text-muted">
           Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
         </p>
       </div>
@@ -76,7 +76,7 @@ export function LeadForm({ className }: { className?: string }) {
         aria-live="polite"
         className={cn(
           "text-sm font-medium empty:hidden",
-          state.status === "error" ? "text-red-600" : "text-green-700",
+          state.status === "error" ? "text-brand" : "text-stock-in-text",
         )}
       >
         {state.message}

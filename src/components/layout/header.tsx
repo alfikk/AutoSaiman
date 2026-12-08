@@ -9,17 +9,17 @@ import { MobileNav } from "./mobile-nav";
 
 export function Header() {
   return (
-    <header className="sticky top-0 z-40 border-b border-neutral-200 bg-white/90 backdrop-blur">
+    <header className="sticky top-0 z-40 border-b border-line bg-white/90 backdrop-blur">
       <Container className="flex h-16 items-center justify-between gap-6">
         <Logo />
 
         <nav aria-label="Основная навигация" className="hidden md:block">
-          <ul className="flex items-center gap-8 text-sm font-medium text-neutral-700">
+          <ul className="flex items-center gap-8 text-sm font-medium text-ink">
             {mainNav.map((item) => (
               <li key={item.href}>
                 <Link
                   href={item.href}
-                  className="transition-colors hover:text-neutral-950"
+                  className="transition-colors hover:text-brand"
                 >
                   {item.label}
                 </Link>
@@ -31,7 +31,7 @@ export function Header() {
         <div className="flex items-center gap-4">
           <a
             href={siteConfig.contacts.phoneHref}
-            className="hidden text-sm font-semibold whitespace-nowrap text-neutral-900 lg:block"
+            className="hidden text-sm font-semibold whitespace-nowrap text-ink lg:block"
           >
             {siteConfig.contacts.phone}
           </a>
