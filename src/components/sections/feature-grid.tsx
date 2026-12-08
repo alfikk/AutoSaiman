@@ -1,3 +1,5 @@
+import type { ReactNode } from "react";
+
 import { NamedIcon } from "@/components/ui/icons";
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { cn } from "@/lib/utils";
@@ -13,6 +15,8 @@ export type FeatureGridProps = SectionHeadingProps & {
   id?: string;
   items: FeatureItem[];
   columns?: keyof typeof columnClasses;
+  /** Между заголовком и карточками: полоса фактов в «Почему AutoSaiman». */
+  intro?: ReactNode;
 };
 
 /**
@@ -22,6 +26,7 @@ export type FeatureGridProps = SectionHeadingProps & {
 export function FeatureGrid({
   items,
   columns = 3,
+  intro,
   align,
   className,
   ...sectionProps
@@ -30,6 +35,7 @@ export function FeatureGrid({
 
   return (
     <Section className={className} align={align} {...sectionProps}>
+      {intro}
       <ul className={cn("grid gap-8", columnClasses[columns])}>
         {items.map((item) => (
           <li

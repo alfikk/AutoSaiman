@@ -3,6 +3,7 @@ import { Fragment } from "react";
 
 import { BrandStrip } from "@/components/sections/brand-strip";
 import { ContactSection } from "@/components/sections/contact-section";
+import { FactStrip } from "@/components/sections/fact-strip";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
 import { Steps } from "@/components/sections/steps";
@@ -63,6 +64,7 @@ export default function HomePage() {
         className="bg-surface"
         title={why.title}
         description={why.description}
+        intro={<FactStrip facts={why.facts} />}
         items={why.items}
       />
       <FeatureGrid
