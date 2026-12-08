@@ -9,6 +9,7 @@ import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
 import { ServicesSection } from "@/components/sections/services-section";
 import { Steps } from "@/components/sections/steps";
+import { VideoSection } from "@/components/sections/video-section";
 import { budgetContent } from "@/content/budget";
 import { categoriesContent } from "@/content/categories";
 import { faqContent } from "@/content/faq";
@@ -29,7 +30,7 @@ export const metadata: Metadata = {
 // id секций совпадают с якорями в `mainNav` (src/config/site.ts)
 export default function HomePage() {
   const productGroups = productsContent.groups.filter((group) => !group.hidden);
-  const { hero, why, process, contacts } = homeContent;
+  const { hero, why, process, video, contacts } = homeContent;
 
   return (
     <>
@@ -61,6 +62,15 @@ export default function HomePage() {
           {group.id === "new" ? <BudgetSection {...budgetContent} /> : null}
         </Fragment>
       ))}
+      {/* Видео скрыто полем hidden, пока заказчик не даст ссылку на ролик */}
+      {!video.hidden && video.youtubeId ? (
+        <VideoSection
+          id="video"
+          title={video.title}
+          description={video.description}
+          youtubeId={video.youtubeId}
+        />
+      ) : null}
       <FeatureGrid
         id="why"
         columns={4}
