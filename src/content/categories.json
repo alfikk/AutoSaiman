@@ -1,0 +1,37 @@
+{
+  "title": "Категории запчастей",
+  "description": "Всё для кузовного ремонта — от бампера до зеркала. Если нужной позиции нет в списке, напишите нам в WhatsApp.",
+  "message": "Здравствуйте! Нужна деталь из категории «{name}». Подскажите, что есть для моего автомобиля.",
+  "items": [
+    {
+      "name": "Бамперы",
+      "note": "передние и задние",
+      "image": "/images/categories/bampery.jpg"
+    },
+    {
+      "name": "Капоты",
+      "note": "с усилителем",
+      "image": "/images/categories/kapoty.jpg"
+    },
+    {
+      "name": "Крылья",
+      "note": "передние и задние",
+      "image": "/images/categories/krylya.jpg"
+    },
+    {
+      "name": "Фары и фонари",
+      "note": "оригинал и аналог",
+      "image": "/images/categories/fary-i-fonari.jpg"
+    },
+    {
+      "name": "Двери",
+      "note": "в сборе и голые",
+      "image": "/images/categories/dveri.jpg"
+    },
+    {
+      "name": "Решётки радиатора",
+      "note": "и накладки",
+      "image": "/images/categories/reshetki-radiatora.jpg"
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+import { siteConfig } from "@/config/site";
+
+/**
+ * Ссылка на чат WhatsApp с готовым текстом сообщения.
+ * Номер берётся из `siteConfig.contacts.whatsapp`: сменить его — правка одной строки.
+ */
+export function whatsappUrl(text?: string) {
+  const chat = `https://wa.me/${siteConfig.contacts.whatsapp}`;
+  return text ? `${chat}?text=${encodeURIComponent(text)}` : chat;
+}
+
+/**
+ * Подставляет значения в шаблон сообщения из JSON:
+ * «Интересует {name}» → «Интересует Капот Lexus RX 350».
+ * Неизвестные метки остаются как есть, чтобы опечатку было видно в чате.
+ */
+export function fillTemplate(template: string, values: Record<string, string>) {
+  return template.replace(/\{(\w+)\}/g, (label, key: string) =>
+    key in values ? values[key] : label,
+  );
+}

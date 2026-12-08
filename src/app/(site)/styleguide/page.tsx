@@ -4,24 +4,19 @@ import type { ReactNode } from "react";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { Card, CardBody, CardMedia, CardTitle } from "@/components/ui/card";
 import { Container } from "@/components/ui/container";
 import { Field, Input } from "@/components/ui/field";
 import {
-  BumperIcon,
-  FenderIcon,
-  HeadlightIcon,
   icons,
   NamedIcon,
-  TagIcon,
   WhatsAppIcon,
   type IconName,
 } from "@/components/ui/icons";
 import { SectionHeading } from "@/components/ui/section-heading";
-import {
-  StockStatus,
-  type StockStatusValue,
-} from "@/components/ui/stock-status";
+import { StockStatus } from "@/components/ui/stock-status";
+import { ProductCard } from "@/features/products/components/product-card";
+import type { Product } from "@/features/products/schema";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export const metadata: Metadata = {
   title: "Дизайн-система",
@@ -81,30 +76,38 @@ const colors = [
   },
 ];
 
-const sampleCards: {
-  title: string;
-  icon: ReactNode;
-  status: StockStatusValue;
-  note?: string;
-  badge?: ReactNode;
-}[] = [
+// Три состояния карточки товара. Данные условные — страница закрыта от поисковиков.
+const sampleProducts: { caption: string; product: Product }[] = [
   {
-    title: "Бампер передний",
-    icon: <BumperIcon className="size-22 text-muted" strokeWidth={1.3} />,
-    status: "in",
-    badge: <Badge>Выгодно</Badge>,
+    caption: "Как сейчас на сайте: есть только название и фото",
+    product: {
+      name: "Капот Lexus RX 350 (пример)",
+      image: "/images/products/kapot-lexus-rx-350.jpg",
+      photoIsExample: true,
+    },
   },
   {
-    title: "Фара левая",
-    icon: <HeadlightIcon className="size-22 text-muted" strokeWidth={1.3} />,
-    status: "order",
-    note: "3 дня",
-    badge: <Badge variant="dark">Оригинал</Badge>,
+    caption: "С артикулом и наличием",
+    product: {
+      name: "Фара левая Kia Sportage IV (пример)",
+      image: "/images/products/fara-levaya-kia-sportage-4.jpg",
+      photoIsExample: false,
+      sku: "00000-00000",
+      stock: "order",
+      stockNote: "3 дня",
+    },
   },
   {
-    title: "Крыло переднее",
-    icon: <FenderIcon className="size-22 text-muted" strokeWidth={1.3} />,
-    status: "out",
+    caption: "Все поля: бейдж, артикул, наличие, цена",
+    product: {
+      name: "Бампер передний Toyota Camry 70 (пример)",
+      image: "/images/products/bamper-perednij-toyota-camry-70.jpg",
+      photoIsExample: false,
+      sku: "00000-00000",
+      stock: "in",
+      price: 10000,
+      badge: "Выгодно",
+    },
   },
 ];
 
@@ -197,31 +200,19 @@ export default function StyleguidePage() {
         </div>
       </Block>
 
-      <Block title="Карточки">
-        <div className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
-          {sampleCards.map((card) => (
-            <Card key={card.title} interactive>
-              <CardMedia>
-                {card.badge ? (
-                  <span className="absolute top-3 left-3">{card.badge}</span>
-                ) : null}
-                {card.icon}
-              </CardMedia>
-              <CardBody>
-                <CardTitle>{card.title} (пример)</CardTitle>
-                <p className="flex items-center gap-2 text-sm text-muted">
-                  <TagIcon className="size-4" />
-                  Арт. 00000-00000
-                </p>
-                <StockStatus status={card.status} note={card.note} />
-                <p className="mt-auto font-heading text-xl font-semibold">
-                  от 00 000 ₸
-                </p>
-                <Button size="sm">Узнать о наличии</Button>
-              </CardBody>
-            </Card>
+      <Block title="Карточка товара">
+        <ul className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+          {sampleProducts.map(({ caption, product }) => (
+            <li key={product.name} className="flex flex-col gap-3">
+              <p className="min-h-10 text-sm text-muted">{caption}</p>
+              <ProductCard
+                product={product}
+                href={whatsappUrl(`Проверка ссылки: ${product.name}`)}
+                className="flex-1"
+              />
+            </li>
           ))}
-        </div>
+        </ul>
       </Block>
 
       <Block title="Заголовок секции">

@@ -1,0 +1,86 @@
+{
+  "message": "Здравствуйте! Интересует позиция с сайта: {name}. Подскажите, пожалуйста, цену и наличие.",
+  "groups": [
+    {
+      "id": "new",
+      "title": "Новые поступления",
+      "description": "Свежие позиции по Toyota, Lexus, Kia и Hyundai",
+      "items": [
+        {
+          "name": "Бампер передний Toyota Camry 70",
+          "image": "/images/products/bamper-perednij-toyota-camry-70.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Капот Lexus RX 350",
+          "image": "/images/products/kapot-lexus-rx-350.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Фара левая Kia Sportage IV",
+          "image": "/images/products/fara-levaya-kia-sportage-4.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Крыло переднее Hyundai Tucson NX4",
+          "image": "/images/products/krylo-perednee-hyundai-tucson-nx4.jpg",
+          "photoIsExample": true
+        }
+      ]
+    },
+    {
+      "id": "deals",
+      "title": "Выгодные цены",
+      "description": "Аналоги дешевле оригинала — подберём по марке, модели и году",
+      "items": [
+        {
+          "name": "Решётка радиатора",
+          "image": "/images/products/reshetka-radiatora.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Дверь передняя",
+          "image": "/images/products/dver-perednyaya.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Бампер задний",
+          "image": "/images/products/bamper-zadnij.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Капот для кроссовера",
+          "image": "/images/products/kapot-krossover.jpg",
+          "photoIsExample": true
+        }
+      ]
+    },
+    {
+      "id": "original",
+      "title": "Оригинальные запчасти",
+      "description": "Заводские детали, подбираем по каталожному номеру",
+      "items": [
+        {
+          "name": "Фара премиум-класса",
+          "image": "/images/products/fara-premium.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Бампер передний для внедорожника",
+          "image": "/images/products/bamper-perednij-vnedorozhnik.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Крыло заднее",
+          "image": "/images/products/krylo-zadnee.jpg",
+          "photoIsExample": true
+        },
+        {
+          "name": "Зеркало боковое",
+          "image": "/images/products/zerkalo-bokovoe.jpg",
+          "photoIsExample": true
+        }
+      ]
+    }
+  ]
+}
