@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 
+import { BrandStrip } from "@/components/sections/brand-strip";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
@@ -37,6 +38,11 @@ export default function HomePage() {
           fallback={{ label: hero.pick.vinLink, href: requestCta.href }}
         />
       </Hero>
+      <BrandStrip
+        title={homeContent.brands.title}
+        brands={siteConfig.brands}
+        href="/#new"
+      />
       <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}
       {productGroups.map((group, index) => (
