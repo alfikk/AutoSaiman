@@ -1,6 +1,7 @@
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/leads/components/lead-form";
+import { env } from "@/lib/env";
 import { formatPhone, telHref } from "@/lib/phone";
 import { whatsappMessageUrl } from "@/lib/whatsapp";
 
@@ -68,6 +69,7 @@ export function ContactSection(props: ContactSectionProps) {
             brands={siteConfig.brands}
             parts={siteConfig.parts}
             whatsappHref={whatsappMessageUrl("general")}
+            turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
           />
         </div>
       </div>

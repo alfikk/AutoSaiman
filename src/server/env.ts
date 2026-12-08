@@ -47,6 +47,8 @@ const serverEnvSchema = z
 
     // Cloudflare Turnstile: проверка «я не робот» на сервере
     TURNSTILE_SECRET_KEY: optional(z.string().min(10)),
+    /** Публичный ключ виджета; здесь — только чтобы проверить пару ключей. */
+    NEXT_PUBLIC_TURNSTILE_SITE_KEY: optional(z.string().min(10)),
 
     // Vercel Blob: фото к заявкам; токен Vercel добавляет сам при подключении хранилища
     BLOB_READ_WRITE_TOKEN: optional(z.string().min(10)),
@@ -62,6 +64,12 @@ const serverEnvSchema = z
   .refine(
     (env) => Boolean(env.TELEGRAM_BOT_TOKEN) === Boolean(env.TELEGRAM_CHAT_ID),
     "TELEGRAM_BOT_TOKEN и TELEGRAM_CHAT_ID задаются вместе",
+  )
+  .refine(
+    (env) =>
+      Boolean(env.TURNSTILE_SECRET_KEY) ===
+      Boolean(env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
+    "TURNSTILE_SECRET_KEY и NEXT_PUBLIC_TURNSTILE_SITE_KEY задаются вместе",
   )
   .refine(
     (env) =>

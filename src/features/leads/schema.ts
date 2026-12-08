@@ -17,7 +17,19 @@ export const leadTexts = {
   success: "Спасибо, заявка принята. Ответим в WhatsApp.",
   failure: "Не получилось отправить. Напишите нам в WhatsApp — ответим сразу.",
   invalid: "Проверьте поля, отмеченные красным.",
+  captcha: "Подтвердите, что вы не робот, и отправьте форму ещё раз.",
+  rateLimited:
+    "Слишком много заявок подряд. Подождите несколько минут или напишите нам в WhatsApp.",
 } as const;
+
+/**
+ * Поле-ловушка: скрыто от людей, но его заполняют боты. Заявка с ним
+ * «принимается», но никуда не уходит — бот не узнаёт, что его поймали.
+ */
+export const HONEYPOT_FIELD = "website";
+
+/** Поле, куда Cloudflare Turnstile кладёт ответ капчи. */
+export const TURNSTILE_FIELD = "cf-turnstile-response";
 
 /** «8 (708) 974-04-84», «+7 708 974 04 84», «7089740484» → «+77089740484». */
 export function normalizePhone(value: string) {

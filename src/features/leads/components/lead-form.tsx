@@ -10,13 +10,16 @@ import { cn } from "@/lib/utils";
 
 import { submitLead } from "../actions";
 import { formatPhoneInput } from "../phone-mask";
-import { initialLeadFormState, leadTexts } from "../schema";
+import { HONEYPOT_FIELD, initialLeadFormState, leadTexts } from "../schema";
+import { Turnstile } from "./turnstile";
 
 type LeadFormProps = {
   brands: string[];
   parts: string[];
   /** Чат WhatsApp: запасной путь, если отправка не удалась. */
   whatsappHref: string;
+  /** Ключ сайта Cloudflare Turnstile; без него капча не показывается. */
+  turnstileSiteKey?: string;
   className?: string;
 };
 
@@ -30,6 +33,7 @@ export function LeadForm({
   brands,
   parts,
   whatsappHref,
+  turnstileSiteKey,
   className,
 }: LeadFormProps) {
   const pathname = usePathname();
@@ -61,9 +65,24 @@ export function LeadForm({
       action={formAction}
       noValidate
       aria-describedby="lead-form-status"
-      className={cn("grid gap-5 sm:grid-cols-2", className)}
+      className={cn("relative grid gap-5 sm:grid-cols-2", className)}
     >
       <input type="hidden" name="page" value={pathname} />
+      {/* Ловушка для ботов: человек это поле не видит и не заполняет */}
+      <div
+        aria-hidden="true"
+        className="absolute -left-[9999px] size-px overflow-hidden"
+      >
+        <label htmlFor="lead-website">Сайт</label>
+        <input
+          id="lead-website"
+          type="text"
+          name={HONEYPOT_FIELD}
+          tabIndex={-1}
+          autoComplete="off"
+          defaultValue=""
+        />
+      </div>
 
       <Field
         id="lead-brand"
@@ -243,6 +262,10 @@ export function LeadForm({
         ) : null}
       </div>
 
+      {turnstileSiteKey ? (
+        <Turnstile siteKey={turnstileSiteKey} resetKey={state} />
+      ) : null}
+
       <div className="grid gap-3 sm:col-span-2">
         <Button type="submit" disabled={pending} className="w-full">
           {pending ? "Отправляем…" : "Отправить заявку"}
@@ -251,7 +274,8 @@ export function LeadForm({
           {state.status === "error" ? (
             <div className="grid gap-3 rounded-btn bg-brand-soft p-4 text-sm text-brand">
               <p className="font-medium">{state.message}</p>
-              {state.message === leadTexts.failure ? (
+              {/* Не ошибка в полях — значит, помочь может только чат */}
+              {!state.errors ? (
                 <a
                   href={whatsappHref}
                   target="_blank"
