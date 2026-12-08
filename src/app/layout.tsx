@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 
+import { Analytics } from "@/components/analytics/analytics";
 import { siteConfig } from "@/config/site";
+import { env } from "@/lib/env";
 
 import { fontVariables } from "./fonts";
 import "./globals.css";
@@ -46,6 +48,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-ink">
         {children}
+        <Analytics ymId={env.NEXT_PUBLIC_YM_ID} gaId={env.NEXT_PUBLIC_GA_ID} />
       </body>
     </html>
   );
