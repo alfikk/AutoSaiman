@@ -128,6 +128,13 @@ export const homeFileSchema = z.strictObject({
   hero: z.strictObject({
     title: text,
     subtitle: text,
+    /** Фон первого экрана в `public/images/`: от 1920 px по ширине, JPG или WebP. */
+    image: z
+      .string()
+      .regex(
+        /^\/images\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/,
+        "нужен путь вида /images/hero.jpg",
+      ),
     /** Быстрый подбор: подпись кнопки и ссылка на полную форму под ней. */
     pick: z.strictObject({ submit: text, vinLink: text }),
   }),

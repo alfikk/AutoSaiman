@@ -25,14 +25,7 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero
-        title={hero.title}
-        subtitle={hero.subtitle}
-        primaryCta={{ label: hero.pick.vinLink, href: "/#contacts" }}
-        highlights={why.facts
-          .filter((fact) => !fact.hidden)
-          .map((fact) => `${fact.value} ${fact.label}`)}
-      />
+      <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image} />
       <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}
       {productGroups.map((group, index) => (

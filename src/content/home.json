@@ -2,6 +2,7 @@
   "hero": {
     "title": "Кузовные запчасти для Toyota, Lexus, Kia и Hyundai",
     "subtitle": "Оригинал и качественные аналоги. Подберём деталь по VIN и отправим в любой город Казахстана.",
+    "image": "/images/hero.jpg",
     "pick": {
       "submit": "Подобрать",
       "vinLink": "Нет подбора? Отправьте VIN"
