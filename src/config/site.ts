@@ -18,8 +18,8 @@ export const siteConfig = {
  * (например, "/#services" → "/services").
  */
 export const mainNav: LinkItem[] = [
+  { label: "Почему мы", href: "/#why" },
   { label: "Услуги", href: "/#services" },
-  { label: "Преимущества", href: "/#advantages" },
   { label: "Как мы работаем", href: "/#process" },
   { label: "Контакты", href: "/#contacts" },
 ];
