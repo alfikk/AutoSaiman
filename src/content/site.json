@@ -4,11 +4,35 @@
   "description": "Кузовные запчасти для Toyota, Lexus, Kia и Hyundai в Алматы: оригинал, б/у и аналоги. Подбор по VIN, ответ в WhatsApp, доставка по Казахстану.",
   "tagline": "AutoSaiman — кузовные автозапчасти в Алматы с 2009 года.",
   "brands": ["Toyota", "Lexus", "Kia", "Hyundai"],
+  "models": {
+    "Toyota": [
+      "Camry",
+      "Corolla",
+      "RAV4",
+      "Land Cruiser 200",
+      "Land Cruiser 300",
+      "Land Cruiser Prado",
+      "Highlander",
+      "Hilux",
+      "Fortuner"
+    ],
+    "Lexus": ["RX", "LX", "GX", "ES", "NX", "LS"],
+    "Kia": ["Rio", "K5", "Sportage", "Sorento", "Seltos", "Cerato"],
+    "Hyundai": [
+      "Accent",
+      "Elantra",
+      "Sonata",
+      "Tucson",
+      "Santa Fe",
+      "Creta",
+      "Palisade"
+    ]
+  },
   "parts": ["Бампер", "Капот", "Крыло", "Фара", "Фонарь", "Решётка", "Другое"],
   "whatsapp": "77089740484",
   "messages": {
     "general": "Здравствуйте! Хочу подобрать деталь. Марка: …, модель: …, год: …, VIN: …",
-    "pick": "Здравствуйте! Хочу подобрать деталь. Марка: {brand}, модель: {model}, год: {year}, деталь: {part}.",
+    "pick": "Здравствуйте! Хочу подобрать деталь. Марка: {brand}, модель: {model}, деталь: {part}.",
     "service": "Здравствуйте! Хочу узнать стоимость: {service}."
   },
   "socials": [

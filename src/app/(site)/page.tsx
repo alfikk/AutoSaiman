@@ -17,7 +17,7 @@ import { faqContent } from "@/content/faq";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
-import { requestCta, siteConfig } from "@/config/site";
+import { siteConfig } from "@/config/site";
 import { QuickPick } from "@/features/leads/components/quick-pick";
 import { JsonLd } from "@/components/ui/json-ld";
 import { storeJsonLd } from "@/lib/structured-data";
@@ -41,11 +41,11 @@ export default function HomePage() {
       <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image}>
         <QuickPick
           brands={siteConfig.brands}
+          models={siteConfig.models}
           parts={siteConfig.parts}
           whatsapp={siteConfig.whatsapp}
           template={siteConfig.messages.pick}
           submitLabel={hero.pick.submit}
-          fallback={{ label: hero.pick.vinLink, href: requestCta.href }}
         />
       </Hero>
       <BrandStrip
