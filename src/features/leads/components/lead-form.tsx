@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useState } from "react";
 
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Field, Input, Select, Textarea } from "@/components/ui/field";
 import { CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
+import { track } from "@/lib/analytics";
 import { cn } from "@/lib/utils";
 
 import { submitLead } from "../actions";
@@ -49,6 +50,14 @@ export function LeadForm({
   const { errors, values } = state;
   const [phone, setPhone] = useState(values?.phone ?? "");
   const [photosBusy, setPhotosBusy] = useState(false);
+
+  // События формы для аналитики: отправка и ошибка с причиной
+  useEffect(() => {
+    if (state.status === "success") track("lead_submit");
+    if (state.status === "error") {
+      track("lead_error", { reason: state.errors ? "fields" : "send" });
+    }
+  }, [state]);
 
   if (state.status === "success") {
     return (

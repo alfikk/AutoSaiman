@@ -19,6 +19,8 @@ import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
 import { requestCta, siteConfig } from "@/config/site";
 import { QuickPick } from "@/features/leads/components/quick-pick";
+import { JsonLd } from "@/components/ui/json-ld";
+import { storeJsonLd } from "@/lib/structured-data";
 import { whatsappMessageUrl } from "@/lib/whatsapp";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
@@ -35,6 +37,7 @@ export default function HomePage() {
 
   return (
     <>
+      <JsonLd data={storeJsonLd()} />
       <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image}>
         <QuickPick
           brands={siteConfig.brands}

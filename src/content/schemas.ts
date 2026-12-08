@@ -46,6 +46,8 @@ export const branchSchema = z.strictObject({
 
 export const siteFileSchema = z.strictObject({
   name: text,
+  /** Заголовок главной в поиске и вкладке: до 60 символов (ТЗ, раздел 9). */
+  title: z.string().trim().min(10).max(60),
   /** Описание для поисковиков: до 160 символов. */
   description: z.string().trim().min(50).max(160),
   /** Строка в подвале. */
