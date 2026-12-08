@@ -4,8 +4,10 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
 import { Steps } from "@/components/sections/steps";
+import { categoriesContent } from "@/content/categories";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
+import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
 
 export const metadata: Metadata = {
@@ -19,6 +21,7 @@ export default function HomePage() {
   return (
     <>
       <Hero {...homeContent.hero} />
+      <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}
       {productGroups.map((group, index) => (
         <ProductSection

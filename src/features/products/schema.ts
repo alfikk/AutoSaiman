@@ -62,3 +62,23 @@ export const productsFileSchema = z
 
 export type ProductGroup = z.output<typeof productGroupSchema>;
 export type ProductsContent = z.output<typeof productsFileSchema>;
+
+/** Категория запчастей: фото, название и уточнение под ним. */
+export const categorySchema = z.strictObject({
+  name: text,
+  /** Строка под названием: «передние и задние». */
+  note: text.optional(),
+  image: imagePath("categories"),
+});
+
+export const categoriesFileSchema = z.strictObject({
+  title: text,
+  description: text.optional(),
+  /** Текст сообщения в WhatsApp; `{name}` заменяется названием категории. */
+  message: z.string().includes("{name}", {
+    message: "в тексте сообщения нужна метка {name}",
+  }),
+  items: z.array(categorySchema).min(1),
+});
+
+export type Category = z.output<typeof categorySchema>;
