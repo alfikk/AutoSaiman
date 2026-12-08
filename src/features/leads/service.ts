@@ -1,9 +1,10 @@
 import "server-only";
 
 import { isProduction } from "@/server/env";
+import { appendSheetRow, sheetsConfig } from "@/server/google-sheets";
 import { sendTelegramMessage, telegramConfig } from "@/server/telegram";
 
-import { formatLeadMessage, shortId, type Lead } from "./format";
+import { formatLeadMessage, leadSheetRow, shortId, type Lead } from "./format";
 import type { LeadData } from "./schema";
 
 export type { Lead };
@@ -19,6 +20,14 @@ function channels(): Channel[] {
     result.push({
       name: "telegram",
       send: (lead) => sendTelegramMessage(telegram, formatLeadMessage(lead)),
+    });
+  }
+
+  const sheets = sheetsConfig();
+  if (sheets) {
+    result.push({
+      name: "google-sheets",
+      send: (lead) => appendSheetRow(sheets, leadSheetRow(lead)),
     });
   }
 

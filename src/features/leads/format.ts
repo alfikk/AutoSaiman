@@ -29,6 +29,46 @@ export function describeCar({ brand, model, year }: LeadData) {
   return [name, year].filter(Boolean).join(", ") || undefined;
 }
 
+const almatyTime = new Intl.DateTimeFormat("ru-RU", {
+  timeZone: "Asia/Almaty",
+  dateStyle: "short",
+  timeStyle: "short",
+});
+
+/** Заголовки листа «Заявки» — первая строка таблицы, в том же порядке, что `leadSheetRow`. */
+export const leadSheetHeader = [
+  "Дата (Алматы)",
+  "Номер",
+  "Имя",
+  "Телефон",
+  "Город",
+  "Автомобиль",
+  "VIN",
+  "Деталь",
+  "Описание",
+  "Фото",
+  "Страница",
+  "Статус",
+];
+
+/** Строка заявки для Google Таблицы. Статус новой заявки — «Новая», дальше его меняет менеджер. */
+export function leadSheetRow(lead: Lead) {
+  return [
+    almatyTime.format(lead.createdAt),
+    shortId(lead.id),
+    lead.name,
+    formatPhone(lead.phone),
+    lead.city,
+    describeCar(lead) ?? "",
+    lead.vin ?? "",
+    lead.part ?? "",
+    lead.description ?? "",
+    "",
+    lead.page ?? "",
+    "Новая",
+  ];
+}
+
 /**
  * Текст заявки для чата менеджеров. Пустые поля не выводятся; под
  * телефоном — ссылка, которая сразу открывает чат с клиентом в WhatsApp.

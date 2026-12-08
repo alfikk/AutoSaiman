@@ -43,7 +43,7 @@ const serverEnvSchema = z
     ),
     GOOGLE_SHEET_ID: optional(z.string().regex(/^[\w-]{20,}$/)),
     /** Лист и столбцы для новых строк. */
-    GOOGLE_SHEET_RANGE: z.string().default("Заявки!A:K"),
+    GOOGLE_SHEET_RANGE: z.string().default("Заявки!A:L"),
 
     // Cloudflare Turnstile: проверка «я не робот» на сервере
     TURNSTILE_SECRET_KEY: optional(z.string().min(10)),
