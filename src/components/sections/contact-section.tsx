@@ -9,11 +9,13 @@ import {
   socialIcons,
   type IconProps,
 } from "@/components/ui/icons";
+import { MapEmbed } from "@/components/ui/map-embed";
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/leads/components/lead-form";
 import { env } from "@/lib/env";
 import { formatPhone, telHref } from "@/lib/phone";
+import { cn } from "@/lib/utils";
 import { whatsappMessageUrl } from "@/lib/whatsapp";
 import { serverEnv } from "@/server/env";
 
@@ -228,6 +230,23 @@ export function ContactSection(props: ContactSectionProps) {
             photosEnabled={Boolean(serverEnv.BLOB_READ_WRITE_TOKEN)}
           />
         </div>
+      </div>
+
+      {/* Одна точка — карта на всю ширину, несколько — по две в ряд */}
+      <div
+        className={cn(
+          "mt-10 grid gap-6",
+          branches.length > 1 && "md:grid-cols-2",
+        )}
+      >
+        {branches.map((branch) => (
+          <MapEmbed
+            key={branch.name}
+            title={branch.address ?? branch.name}
+            mapUrl={branch.mapUrl}
+            embedUrl={branch.mapEmbedUrl}
+          />
+        ))}
       </div>
     </Section>
   );

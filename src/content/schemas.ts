@@ -36,7 +36,12 @@ export const branchSchema = z.strictObject({
   phone: phone.optional(),
   mapUrl: httpsUrl,
   /** Адрес карты для встраивания (виджет 2ГИС); без него — только ссылка. */
-  mapEmbedUrl: httpsUrl.optional(),
+  mapEmbedUrl: httpsUrl
+    .refine(
+      (url) => /^https:\/\/([\w-]+\.)*2gis\.(com|kz|ru)\//.test(url),
+      "нужен адрес виджета 2ГИС",
+    )
+    .optional(),
 });
 
 export const siteFileSchema = z.strictObject({
