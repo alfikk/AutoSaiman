@@ -159,6 +159,35 @@ export function WhatsAppIcon(props: IconProps) {
   );
 }
 
+/** Бумажный самолётик Telegram. */
+export function TelegramIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={1.9} {...props}>
+      <path d="M21.5 4.5 2.8 11.7c-.9.4-.9 1.1 0 1.4l4.6 1.4 1.8 5.4c.2.6.5.7 1 .3l2.6-2.3 4.7 3.5c.6.4 1.1.2 1.3-.6l3.1-14.6c.2-1-.5-1.4-1.4-.7Z" />
+      <path d="m7.4 14.5 10-6.3-7.6 7.3" />
+    </Icon>
+  );
+}
+
+export function InstagramIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={1.9} {...props}>
+      <rect x="3" y="3" width="18" height="18" rx="5" />
+      <circle cx="12" cy="12" r="4" />
+      <path d="M17.5 6.5h.01" />
+    </Icon>
+  );
+}
+
+export function TikTokIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={1.9} {...props}>
+      <path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5" />
+      <path d="M14 3c.4 2.6 2.2 4.3 5 4.5" />
+    </Icon>
+  );
+}
+
 /** Залитый треугольник для кнопки видео. */
 export function PlayIcon(props: IconProps) {
   return (
@@ -169,6 +198,23 @@ export function PlayIcon(props: IconProps) {
 }
 
 /* ---------- Интерфейс ---------- */
+
+export function PhoneIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" />
+    </Icon>
+  );
+}
+
+export function MapPinIcon(props: IconProps) {
+  return (
+    <Icon {...props}>
+      <path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" />
+      <circle cx="12" cy="9.5" r="2.5" />
+    </Icon>
+  );
+}
 
 export function CheckIcon(props: IconProps) {
   return (
@@ -231,6 +277,14 @@ export const icons = {
 } satisfies Record<string, ComponentType<IconProps>>;
 
 export type IconName = keyof typeof icons;
+
+/** Значки соцсетей по полю `id` из `site.json`. */
+export const socialIcons = {
+  whatsapp: WhatsAppIcon,
+  telegram: TelegramIcon,
+  instagram: InstagramIcon,
+  tiktok: TikTokIcon,
+} satisfies Record<string, ComponentType<IconProps>>;
 
 export function NamedIcon({ name, ...props }: IconProps & { name: IconName }) {
   const IconComponent = icons[name];

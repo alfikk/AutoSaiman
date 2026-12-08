@@ -29,6 +29,8 @@ export const socialSchema = z.strictObject({
 /** Точка продаж. Без адреса и часов — только ссылка на карту (вопрос 5 плана). */
 export const branchSchema = z.strictObject({
   name: text,
+  /** Город: «Алматы — как нас найти» в верхней полосе, адрес в разметке для поисковиков. */
+  city: text,
   address: text.optional(),
   hours: text.optional(),
   phone: phone.optional(),
