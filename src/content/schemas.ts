@@ -36,7 +36,12 @@ export const branchSchema = z.strictObject({
   phone: phone.optional(),
   mapUrl: httpsUrl,
   /** Адрес карты для встраивания (виджет 2ГИС); без него — только ссылка. */
-  mapEmbedUrl: httpsUrl.optional(),
+  mapEmbedUrl: httpsUrl
+    .refine(
+      (url) => /^https:\/\/([\w-]+\.)*2gis\.(com|kz|ru)\//.test(url),
+      "нужен адрес виджета 2ГИС",
+    )
+    .optional(),
 });
 
 export const siteFileSchema = z.strictObject({
@@ -222,3 +227,22 @@ export type Service = z.output<typeof serviceSchema>;
 export type ServicesContent = z.output<typeof servicesFileSchema>;
 export type FaqItem = z.output<typeof faqItemSchema>;
 export type FaqContent = z.output<typeof faqFileSchema>;
+
+/* ---------- Политика обработки персональных данных: privacy.json ---------- */
+
+export const privacyFileSchema = z.strictObject({
+  title: text,
+  /** Дата редакции: «2026-12-08». */
+  updatedAt: z.iso.date(),
+  /**
+   * `true` — черновик: на странице плашка «текст проверяет юрист», страница
+   * закрыта от поисковиков и не попадает в sitemap. Снять после утверждения.
+   */
+  draft: z.boolean(),
+  intro: text,
+  sections: z
+    .array(z.strictObject({ title: text, paragraphs: z.array(text).min(1) }))
+    .min(1),
+});
+
+export type PrivacyContent = z.output<typeof privacyFileSchema>;
