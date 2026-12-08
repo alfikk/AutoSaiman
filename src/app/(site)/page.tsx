@@ -5,6 +5,8 @@ import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
 import { Steps } from "@/components/sections/steps";
 import { homeContent } from "@/content/home";
+import { productsContent } from "@/content/products";
+import { ProductSection } from "@/features/products/components/product-section";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/" },
@@ -12,9 +14,20 @@ export const metadata: Metadata = {
 
 // id секций совпадают с якорями в `mainNav` (src/config/site.ts)
 export default function HomePage() {
+  const productGroups = productsContent.groups.filter((group) => !group.hidden);
+
   return (
     <>
       <Hero {...homeContent.hero} />
+      {/* Ряды товаров чередуют фон: серый, белый, серый… */}
+      {productGroups.map((group, index) => (
+        <ProductSection
+          key={group.id}
+          group={group}
+          message={productsContent.message}
+          className={index % 2 === 0 ? "bg-surface" : undefined}
+        />
+      ))}
       <FeatureGrid id="services" {...homeContent.services} />
       <FeatureGrid
         id="advantages"

@@ -34,3 +34,31 @@ export const productSchema = z.strictObject({
 });
 
 export type Product = z.output<typeof productSchema>;
+
+/** Ряд карточек со своим заголовком: «Новые поступления», «Выгодные цены». */
+export const productGroupSchema = z.strictObject({
+  /** Якорь блока на странице: `/#new`. Латиница, цифры, дефисы. */
+  id: z.string().regex(/^[a-z][a-z0-9-]*$/, "латиница, цифры и дефисы"),
+  title: text,
+  description: text.optional(),
+  /** `true` — ряд не выводится, данные остаются в файле. */
+  hidden: z.boolean().default(false),
+  items: z.array(productSchema).min(1),
+});
+
+export const productsFileSchema = z
+  .strictObject({
+    /** Текст сообщения в WhatsApp; `{name}` заменяется названием позиции. */
+    message: z.string().includes("{name}", {
+      message: "в тексте сообщения нужна метка {name}",
+    }),
+    groups: z.array(productGroupSchema).min(1),
+  })
+  .refine(
+    ({ groups }) =>
+      new Set(groups.map((group) => group.id)).size === groups.length,
+    { message: "id рядов повторяются", path: ["groups"] },
+  );
+
+export type ProductGroup = z.output<typeof productGroupSchema>;
+export type ProductsContent = z.output<typeof productsFileSchema>;
