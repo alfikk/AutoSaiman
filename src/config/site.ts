@@ -10,8 +10,10 @@ export const siteConfig = {
   description: "AutoSaiman — кузовные автозапчасти в Алматы.", // TODO: текст из ТЗ, этап 3
   url: env.NEXT_PUBLIC_SITE_URL,
   locale: "ru_KZ",
-  // TODO: заменить на реальные контакты
+  // TODO: телефон, почта, адрес и часы — заглушки, заменить на реальные (этап 3)
   contacts: {
+    /** Номер WhatsApp без «+» и пробелов, как его ждёт wa.me. Взят с визитки AutoSaiman. */
+    whatsapp: "77089740484",
     phone: "+7 (700) 000-00-00",
     phoneHref: "tel:+77000000000",
     email: "info@example.kz",
