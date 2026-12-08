@@ -9,6 +9,7 @@ import { guardLead } from "./guard";
 import {
   HONEYPOT_FIELD,
   leadFields,
+  PHOTOS_FIELD,
   leadSchema,
   leadTexts,
   TURNSTILE_FIELD,
@@ -29,7 +30,9 @@ export async function submitLead(
     leadFields.map((field) => [field, formData.get(field)?.toString()]),
   );
 
-  const parsed = leadSchema.safeParse(values);
+  const photos = formData.getAll(PHOTOS_FIELD).map(String);
+
+  const parsed = leadSchema.safeParse({ ...values, photos });
   if (!parsed.success) {
     return {
       status: "error",

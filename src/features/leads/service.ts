@@ -2,7 +2,11 @@ import "server-only";
 
 import { isProduction } from "@/server/env";
 import { appendSheetRow, sheetsConfig } from "@/server/google-sheets";
-import { sendTelegramMessage, telegramConfig } from "@/server/telegram";
+import {
+  sendTelegramMessage,
+  sendTelegramPhotos,
+  telegramConfig,
+} from "@/server/telegram";
 
 import { formatLeadMessage, leadSheetRow, shortId, type Lead } from "./format";
 import type { LeadData } from "./schema";
@@ -19,7 +23,20 @@ function channels(): Channel[] {
   if (telegram) {
     result.push({
       name: "telegram",
-      send: (lead) => sendTelegramMessage(telegram, formatLeadMessage(lead)),
+      send: async (lead) => {
+        await sendTelegramMessage(telegram, formatLeadMessage(lead));
+        // Заявка уже в чате; если альбом не ушёл, ссылки на фото есть в таблице
+        await sendTelegramPhotos(
+          telegram,
+          lead.photos,
+          `Фото к заявке № ${shortId(lead.id)}`,
+        ).catch((error: unknown) =>
+          console.error("[leads] фото не ушли в Telegram", {
+            id: lead.id,
+            reason: String(error),
+          }),
+        );
+      },
     });
   }
 

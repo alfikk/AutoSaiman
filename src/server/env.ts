@@ -52,11 +52,8 @@ const serverEnvSchema = z
 
     // Vercel Blob: фото к заявкам; токен Vercel добавляет сам при подключении хранилища
     BLOB_READ_WRITE_TOKEN: optional(z.string().min(10)),
-    /** Сколько дней хранить фото из заявок, потом их удаляет задача по расписанию. */
-    LEAD_PHOTOS_TTL_DAYS: z.coerce.number().int().min(1).default(30),
-
-    /** Секрет задач по расписанию: Vercel передаёт его в заголовке Authorization. */
-    CRON_SECRET: optional(z.string().min(16)),
+    /** Сколько дней хранить фото из заявок; потом хранилище удаляет их само (ttlDays). */
+    LEAD_PHOTOS_TTL_DAYS: z.coerce.number().int().min(1).max(730).default(30),
 
     /** Сколько заявок можно отправить с одного адреса за 10 минут. */
     LEADS_RATE_LIMIT: z.coerce.number().int().min(1).default(5),

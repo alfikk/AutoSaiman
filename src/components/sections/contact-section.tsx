@@ -4,6 +4,7 @@ import { LeadForm } from "@/features/leads/components/lead-form";
 import { env } from "@/lib/env";
 import { formatPhone, telHref } from "@/lib/phone";
 import { whatsappMessageUrl } from "@/lib/whatsapp";
+import { serverEnv } from "@/server/env";
 
 export type ContactSectionProps = SectionHeadingProps & {
   id?: string;
@@ -70,6 +71,7 @@ export function ContactSection(props: ContactSectionProps) {
             parts={siteConfig.parts}
             whatsappHref={whatsappMessageUrl("general")}
             turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+            photosEnabled={Boolean(serverEnv.BLOB_READ_WRITE_TOKEN)}
           />
         </div>
       </div>

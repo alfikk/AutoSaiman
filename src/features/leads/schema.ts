@@ -28,6 +28,14 @@ export const leadTexts = {
  */
 export const HONEYPOT_FIELD = "website";
 
+/** Ссылки на загруженные фото: по одному скрытому полю на фото. */
+export const PHOTOS_FIELD = "photos";
+export const MAX_PHOTOS = 5;
+
+/** Фото принимаются только из хранилища Vercel Blob сайта, из папки leads/. */
+const PHOTO_URL_PATTERN =
+  /^https:\/\/[a-z0-9]+\.public\.blob\.vercel-storage\.com\/leads\/[\w-]+\.jpg$/;
+
 /** Поле, куда Cloudflare Turnstile кладёт ответ капчи. */
 export const TURNSTILE_FIELD = "cf-turnstile-response";
 
@@ -106,6 +114,10 @@ export const leadSchema = z.object({
     .transform(() => true as const),
   /** Страница, с которой пришла заявка: для таблицы и аналитики. */
   page: optionalText(200),
+  photos: z
+    .array(z.string().regex(PHOTO_URL_PATTERN, "Фото не из хранилища сайта"))
+    .max(MAX_PHOTOS, `Не больше ${MAX_PHOTOS} фото`)
+    .default([]),
 });
 
 /** То, что приходит из формы или API, — строки. */
@@ -134,7 +146,7 @@ export type LeadFormState = {
   status: "idle" | "success" | "error";
   message?: string;
   errors?: Partial<Record<LeadField, string[]>>;
-  /** Введённые значения — чтобы форма не очищалась при ошибке. */
+  /** Введённые значения — чтобы форма не очищалась при ошибке. Фото хранит сама форма. */
   values?: Partial<Record<LeadField, string>>;
 };
 

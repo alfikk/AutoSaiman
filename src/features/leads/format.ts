@@ -63,7 +63,7 @@ export function leadSheetRow(lead: Lead) {
     lead.vin ?? "",
     lead.part ?? "",
     lead.description ?? "",
-    "",
+    lead.photos.join("\n"),
     lead.page ?? "",
     "Новая",
   ];
@@ -82,6 +82,10 @@ export function formatLeadMessage(lead: Lead) {
     ["VIN", lead.vin],
     ["Деталь", lead.part],
     ["Описание", lead.description],
+    [
+      "Фото",
+      lead.photos.length ? `${lead.photos.length} — альбомом ниже` : undefined,
+    ],
     ["Страница", lead.page],
   ];
 

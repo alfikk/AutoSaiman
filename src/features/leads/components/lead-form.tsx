@@ -11,6 +11,7 @@ import { cn } from "@/lib/utils";
 import { submitLead } from "../actions";
 import { formatPhoneInput } from "../phone-mask";
 import { HONEYPOT_FIELD, initialLeadFormState, leadTexts } from "../schema";
+import { PhotoPicker } from "./photo-picker";
 import { Turnstile } from "./turnstile";
 
 type LeadFormProps = {
@@ -20,6 +21,8 @@ type LeadFormProps = {
   whatsappHref: string;
   /** Ключ сайта Cloudflare Turnstile; без него капча не показывается. */
   turnstileSiteKey?: string;
+  /** Хранилище фото подключено — показываем загрузку фото. */
+  photosEnabled?: boolean;
   className?: string;
 };
 
@@ -34,6 +37,7 @@ export function LeadForm({
   parts,
   whatsappHref,
   turnstileSiteKey,
+  photosEnabled = false,
   className,
 }: LeadFormProps) {
   const pathname = usePathname();
@@ -43,6 +47,7 @@ export function LeadForm({
   );
   const { errors, values } = state;
   const [phone, setPhone] = useState(values?.phone ?? "");
+  const [photosBusy, setPhotosBusy] = useState(false);
 
   if (state.status === "success") {
     return (
@@ -191,6 +196,8 @@ export function LeadForm({
         )}
       </Field>
 
+      {photosEnabled ? <PhotoPicker onBusyChange={setPhotosBusy} /> : null}
+
       <Field id="lead-name" name="name" label="Имя" error={errors?.name?.[0]}>
         {(props) => (
           <Input
@@ -267,8 +274,16 @@ export function LeadForm({
       ) : null}
 
       <div className="grid gap-3 sm:col-span-2">
-        <Button type="submit" disabled={pending} className="w-full">
-          {pending ? "Отправляем…" : "Отправить заявку"}
+        <Button
+          type="submit"
+          disabled={pending || photosBusy}
+          className="w-full"
+        >
+          {pending
+            ? "Отправляем…"
+            : photosBusy
+              ? "Загружаем фото…"
+              : "Отправить заявку"}
         </Button>
         <div id="lead-form-status" aria-live="polite" className="empty:hidden">
           {state.status === "error" ? (
