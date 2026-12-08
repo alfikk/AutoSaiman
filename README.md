@@ -88,7 +88,7 @@ src/
 
 - Тексты-заглушки: `src/content/home.ts`
 - Контакты и описание: `src/config/site.ts`
-- Логотип: SVG от заказчика вместо PNG в `src/assets/brand/` (`logo.png` и `logo-on-dark.png` для тёмного фона)
+- Логотип: `src/assets/brand/logo.svg` для светлого фона и `logo-on-dark.svg` для тёмного (из файла заказчика убрана чёрная подложка). Вариант с подписью «Кузовные автозапчасти» пока не используется
 - Значки сайта: `src/app/favicon.ico`, `icon.png`, `apple-icon.png` — сейчас временный знак «AS» в фирменном красном
 - Отправка заявок (БД / Telegram / CRM): `src/features/leads/service.ts`
 - `NEXT_PUBLIC_SITE_URL` в окружении продакшена
