@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   check:
-    name: lint, typecheck, build, content
+    name: lint, typecheck, test, build, content
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -30,6 +30,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm lint
       - run: pnpm typecheck
+      - run: pnpm test
       - run: pnpm build
       # Шаблонные слова из макета в контенте и готовых страницах (приёмка ТЗ)
       - run: pnpm check:content
