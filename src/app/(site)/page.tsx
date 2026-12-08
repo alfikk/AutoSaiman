@@ -10,6 +10,8 @@ import { categoriesContent } from "@/content/categories";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
+import { requestCta, siteConfig } from "@/config/site";
+import { QuickPick } from "@/features/leads/components/quick-pick";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
@@ -25,7 +27,16 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image} />
+      <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image}>
+        <QuickPick
+          brands={siteConfig.brands}
+          parts={siteConfig.parts}
+          whatsapp={siteConfig.whatsapp}
+          template={siteConfig.messages.pick}
+          submitLabel={hero.pick.submit}
+          fallback={{ label: hero.pick.vinLink, href: requestCta.href }}
+        />
+      </Hero>
       <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}
       {productGroups.map((group, index) => (

@@ -33,7 +33,8 @@ export function Hero({ title, subtitle, image, children }: HeroProps) {
         className="absolute inset-0 -z-10 bg-linear-to-r from-ink/90 via-ink/70 to-ink/25 max-lg:bg-ink/70"
       />
 
-      <Container className="flex flex-col justify-center py-14 sm:py-20 lg:min-h-160 lg:py-16">
+      {/* Container — box-content: 512 px + отступы 64 + 64 = 640 px по макету */}
+      <Container className="flex flex-col justify-center py-14 sm:py-20 lg:min-h-128 lg:py-16">
         <div className="max-w-2xl">
           <h1 className="font-heading text-[2rem]/tight font-medium text-balance sm:text-[2.5rem]/tight">
             {title}
