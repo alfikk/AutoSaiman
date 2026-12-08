@@ -58,7 +58,17 @@ export function ContactSection(props: ContactSectionProps) {
           id="request"
           className="scroll-mt-24 rounded-card bg-white p-6 ring-1 ring-line sm:p-8 lg:col-span-3"
         >
-          <LeadForm />
+          <h3 className="font-heading text-xl font-semibold text-ink">
+            Заявка на подбор детали
+          </h3>
+          <p className="mt-1 mb-6 text-sm text-muted">
+            Ответим в WhatsApp с вариантами и ценой.
+          </p>
+          <LeadForm
+            brands={siteConfig.brands}
+            parts={siteConfig.parts}
+            whatsappHref={whatsappMessageUrl("general")}
+          />
         </div>
       </div>
     </Section>

@@ -60,26 +60,52 @@ type FieldProps = {
   id: string;
   name: string;
   label: string;
+  /** Пометка после подписи: «необязательно». */
+  optional?: boolean;
+  /** Подсказка под полем: «VIN — 17 символов…». */
+  hint?: ReactNode;
   error?: string;
+  className?: string;
   /** Render-prop: получает id/name/aria-атрибуты для контрола. */
   children: (props: FieldControlProps) => ReactNode;
 };
 
-/** Подпись + контрол + текст ошибки со связанными aria-атрибутами. */
-export function Field({ id, name, label, error, children }: FieldProps) {
+/** Подпись + контрол + подсказка и текст ошибки со связанными aria-атрибутами. */
+export function Field({
+  id,
+  name,
+  label,
+  optional,
+  hint,
+  error,
+  className,
+  children,
+}: FieldProps) {
+  const hintId = `${id}-hint`;
   const errorId = `${id}-error`;
+  const describedBy = [hint ? hintId : null, error ? errorId : null]
+    .filter(Boolean)
+    .join(" ");
 
   return (
-    <div className="grid gap-1.5">
+    <div className={cn("grid content-start gap-1.5", className)}>
       <label htmlFor={id} className="text-sm font-medium text-ink">
         {label}
+        {optional ? (
+          <span className="font-normal text-muted"> — необязательно</span>
+        ) : null}
       </label>
       {children({
         id,
         name,
         "aria-invalid": error ? true : undefined,
-        "aria-describedby": error ? errorId : undefined,
+        "aria-describedby": describedBy || undefined,
       })}
+      {hint ? (
+        <p id={hintId} className="text-sm text-muted">
+          {hint}
+        </p>
+      ) : null}
       {error ? (
         <p id={errorId} className="text-sm text-brand">
           {error}

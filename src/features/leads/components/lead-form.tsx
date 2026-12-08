@@ -1,35 +1,188 @@
 "use client";
 
-import { useActionState } from "react";
+import { usePathname } from "next/navigation";
+import { useActionState, useState } from "react";
 
-import { Button } from "@/components/ui/button";
-import { Field, Input, Textarea } from "@/components/ui/field";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { Field, Input, Select, Textarea } from "@/components/ui/field";
+import { CheckIcon, WhatsAppIcon } from "@/components/ui/icons";
 import { cn } from "@/lib/utils";
 
 import { submitLead } from "../actions";
-import { initialLeadFormState } from "../schema";
+import { formatPhoneInput } from "../phone-mask";
+import { initialLeadFormState, leadTexts } from "../schema";
 
-export function LeadForm({ className }: { className?: string }) {
+type LeadFormProps = {
+  brands: string[];
+  parts: string[];
+  /** Чат WhatsApp: запасной путь, если отправка не удалась. */
+  whatsappHref: string;
+  className?: string;
+};
+
+const OTHER_BRAND = "Другая марка";
+
+/**
+ * Форма подбора (ТЗ, раздел 9): автомобиль, деталь, контакты, согласие.
+ * Обязательны имя, телефон, город и согласие; VIN проверяется, если указан.
+ */
+export function LeadForm({
+  brands,
+  parts,
+  whatsappHref,
+  className,
+}: LeadFormProps) {
+  const pathname = usePathname();
   const [state, formAction, pending] = useActionState(
     submitLead,
     initialLeadFormState,
   );
   const { errors, values } = state;
+  const [phone, setPhone] = useState(values?.phone ?? "");
+
+  if (state.status === "success") {
+    return (
+      <div
+        role="status"
+        className="grid justify-items-center gap-4 py-8 text-center"
+      >
+        <span className="flex size-14 items-center justify-center rounded-full bg-stock-in text-white">
+          <CheckIcon className="size-7" />
+        </span>
+        <p className="font-heading text-xl font-semibold text-ink">
+          {state.message}
+        </p>
+      </div>
+    );
+  }
 
   return (
-    <form action={formAction} className={cn("grid gap-5", className)}>
+    <form
+      action={formAction}
+      noValidate
+      aria-describedby="lead-form-status"
+      className={cn("grid gap-5 sm:grid-cols-2", className)}
+    >
+      <input type="hidden" name="page" value={pathname} />
+
+      <Field
+        id="lead-brand"
+        name="brand"
+        label="Марка"
+        error={errors?.brand?.[0]}
+      >
+        {(props) => (
+          <Select {...props} defaultValue={values?.brand ?? ""}>
+            <option value="">Выберите марку</option>
+            {[...brands, OTHER_BRAND].map((brand) => (
+              <option key={brand}>{brand}</option>
+            ))}
+          </Select>
+        )}
+      </Field>
+      <Field
+        id="lead-model"
+        name="model"
+        label="Модель"
+        error={errors?.model?.[0]}
+      >
+        {(props) => (
+          <Input
+            {...props}
+            placeholder="Camry, RX 350…"
+            autoComplete="off"
+            defaultValue={values?.model}
+          />
+        )}
+      </Field>
+      <Field
+        id="lead-year"
+        name="year"
+        label="Год выпуска"
+        error={errors?.year?.[0]}
+      >
+        {(props) => (
+          <Input
+            {...props}
+            inputMode="numeric"
+            maxLength={4}
+            placeholder="2018"
+            autoComplete="off"
+            defaultValue={values?.year}
+          />
+        )}
+      </Field>
+      <Field
+        id="lead-part"
+        name="part"
+        label="Какая деталь нужна"
+        error={errors?.part?.[0]}
+      >
+        {(props) => (
+          <Select {...props} defaultValue={values?.part ?? ""}>
+            <option value="">Выберите деталь</option>
+            {parts.map((part) => (
+              <option key={part}>{part}</option>
+            ))}
+          </Select>
+        )}
+      </Field>
+      <Field
+        id="lead-vin"
+        name="vin"
+        label="VIN"
+        optional
+        hint={
+          <>
+            {leadTexts.vinHint}
+            <br />
+            {leadTexts.noVin}
+          </>
+        }
+        error={errors?.vin?.[0]}
+        className="sm:col-span-2"
+      >
+        {(props) => (
+          <Input
+            {...props}
+            maxLength={21}
+            autoComplete="off"
+            autoCapitalize="characters"
+            spellCheck={false}
+            placeholder="JTMHV05J…"
+            className="font-mono tracking-wider uppercase placeholder:font-sans placeholder:tracking-normal"
+            defaultValue={values?.vin}
+          />
+        )}
+      </Field>
+      <Field
+        id="lead-description"
+        name="description"
+        label="Описание"
+        optional
+        error={errors?.description?.[0]}
+        className="sm:col-span-2"
+      >
+        {(props) => (
+          <Textarea
+            {...props}
+            placeholder="Например: передний бампер в сборе, нужна покраска в цвет"
+            defaultValue={values?.description}
+          />
+        )}
+      </Field>
+
       <Field id="lead-name" name="name" label="Имя" error={errors?.name?.[0]}>
         {(props) => (
           <Input
             {...props}
             autoComplete="name"
-            placeholder="Как к вам обращаться"
             required
+            placeholder="Как к вам обращаться"
             defaultValue={values?.name}
           />
         )}
       </Field>
-
       <Field
         id="lead-phone"
         name="phone"
@@ -41,62 +194,83 @@ export function LeadForm({ className }: { className?: string }) {
             {...props}
             type="tel"
             autoComplete="tel"
-            placeholder="+7 (___) ___-__-__"
+            inputMode="tel"
             required
-            defaultValue={values?.phone}
+            placeholder="+7 (___) ___-__-__"
+            value={phone}
+            onFocus={() => setPhone((value) => value || "+7 ")}
+            onChange={(event) => setPhone(formatPhoneInput(event.target.value))}
           />
         )}
       </Field>
-
-      <Field id="lead-city" name="city" label="Город" error={errors?.city?.[0]}>
+      <Field
+        id="lead-city"
+        name="city"
+        label="Город"
+        error={errors?.city?.[0]}
+        className="sm:col-span-2"
+      >
         {(props) => (
           <Input
             {...props}
             autoComplete="address-level2"
             required
+            placeholder="Алматы"
             defaultValue={values?.city}
           />
         )}
       </Field>
 
-      <Field
-        id="lead-description"
-        name="description"
-        label="Какая деталь нужна"
-        error={errors?.description?.[0]}
-      >
-        {(props) => (
-          <Textarea
-            {...props}
-            placeholder="Марка, модель, год и деталь"
-            defaultValue={values?.description}
+      <div className="grid gap-1.5 sm:col-span-2">
+        <label className="flex items-start gap-3 text-sm text-ink">
+          <input
+            type="checkbox"
+            name="consent"
+            required
+            defaultChecked={values?.consent === "on"}
+            aria-invalid={errors?.consent ? true : undefined}
+            aria-describedby={
+              errors?.consent ? "lead-consent-error" : undefined
+            }
+            className="mt-0.5 size-5 shrink-0 accent-brand"
           />
-        )}
-      </Field>
+          {leadTexts.consent}
+        </label>
+        {errors?.consent ? (
+          <p id="lead-consent-error" className="text-sm text-brand">
+            {errors.consent[0]}
+          </p>
+        ) : null}
+      </div>
 
-      <label className="flex items-start gap-3 text-sm text-muted">
-        <input
-          type="checkbox"
-          name="consent"
-          required
-          className="mt-0.5 size-4"
-        />
-        Отправляя форму, вы соглашаетесь на обработку персональных данных.
-      </label>
-
-      <Button type="submit" disabled={pending}>
-        {pending ? "Отправляем…" : "Отправить заявку"}
-      </Button>
-
-      <p
-        aria-live="polite"
-        className={cn(
-          "text-sm font-medium empty:hidden",
-          state.status === "error" ? "text-brand" : "text-stock-in-text",
-        )}
-      >
-        {state.message}
-      </p>
+      <div className="grid gap-3 sm:col-span-2">
+        <Button type="submit" disabled={pending} className="w-full">
+          {pending ? "Отправляем…" : "Отправить заявку"}
+        </Button>
+        <div id="lead-form-status" aria-live="polite" className="empty:hidden">
+          {state.status === "error" ? (
+            <div className="grid gap-3 rounded-btn bg-brand-soft p-4 text-sm text-brand">
+              <p className="font-medium">{state.message}</p>
+              {state.message === leadTexts.failure ? (
+                <a
+                  href={whatsappHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  data-track="whatsapp"
+                  data-track-block="form-error"
+                  className={buttonVariants({
+                    variant: "whatsapp",
+                    size: "sm",
+                  })}
+                >
+                  <WhatsAppIcon className="size-4" />
+                  Написать в WhatsApp
+                </a>
+              ) : null}
+            </div>
+          ) : null}
+        </div>
+      </div>
     </form>
   );
 }
