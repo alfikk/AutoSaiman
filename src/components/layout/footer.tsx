@@ -113,7 +113,8 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        <Container className="flex flex-col gap-2 py-6 text-xs sm:flex-row sm:items-center sm:justify-between">
+        {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала ссылки */}
+        <Container className="flex flex-col gap-2 pt-6 pb-24 text-xs sm:flex-row sm:items-center sm:justify-between md:pb-28">
           <p>
             © <CurrentYear /> {siteConfig.name}
             {legal ? `. ${legal.company}, БИН ${legal.bin}` : null}
