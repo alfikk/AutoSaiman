@@ -5,9 +5,9 @@ import { cn } from "@/lib/utils";
 import { ChevronDownIcon } from "./icons";
 
 const controlClassName = cn(
-  "w-full rounded-btn border border-line bg-white px-3.5 text-base text-ink",
+  "w-full rounded-btn border border-line-strong bg-white px-3.5 text-base text-ink",
   "transition-colors placeholder:text-muted",
-  "focus:border-brand focus:ring-3 focus:ring-brand-soft focus:outline-none",
+  "focus:border-brand focus:ring-3 focus:ring-brand/25 focus:outline-none",
   "aria-invalid:border-brand aria-invalid:bg-brand-soft",
 );
 

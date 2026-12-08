@@ -50,7 +50,13 @@ const colors = [
     swatch: "bg-ink",
   },
   { name: "surface", hex: "#F5F5F5", role: "Фон плашек", swatch: "bg-surface" },
-  { name: "line", hex: "#D2D2D2", role: "Границы", swatch: "bg-line" },
+  { name: "line", hex: "#D2D2D2", role: "Границы карточек", swatch: "bg-line" },
+  {
+    name: "line-strong",
+    hex: "#8A8A8A",
+    role: "Рамки полей ввода, 3,5:1",
+    swatch: "bg-line-strong",
+  },
   {
     name: "muted",
     hex: "#6B6B6B",

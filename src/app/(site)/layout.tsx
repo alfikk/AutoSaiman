@@ -13,9 +13,20 @@ import { whatsappMessageUrl } from "@/lib/whatsapp";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
+      {/* Первая остановка Tab: с клавиатуры не нужно проходить шапку на каждой странице */}
+      <a
+        href="#main"
+        className="fixed top-3 left-3 z-60 -translate-y-24 rounded-btn bg-ink px-4 py-3 font-semibold text-white focus:translate-y-0 focus:outline-2 focus:outline-offset-2 focus:outline-brand"
+      >
+        Перейти к содержанию
+      </a>
       <TopBar />
       <Header />
-      <main id="main" className="flex-1">
+      <main
+        id="main"
+        tabIndex={-1}
+        className="flex-1 scroll-mt-16 focus:outline-none md:scroll-mt-18"
+      >
         {children}
       </main>
       <Footer />

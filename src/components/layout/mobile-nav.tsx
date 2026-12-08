@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
@@ -16,12 +16,16 @@ type MobileNavProps = {
 /** Бургер-меню ниже 1024 px. Закрывается по пункту меню и по Esc. */
 export function MobileNav({ items, cta }: MobileNavProps) {
   const [open, setOpen] = useState(false);
+  const toggleRef = useRef<HTMLButtonElement>(null);
   const close = () => setOpen(false);
 
   useEffect(() => {
     if (!open) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === "Escape") setOpen(false);
+      if (event.key !== "Escape") return;
+      setOpen(false);
+      // Меню исчезает вместе с фокусом внутри — возвращаем его на кнопку
+      toggleRef.current?.focus();
     };
     document.addEventListener("keydown", onKeyDown);
     return () => document.removeEventListener("keydown", onKeyDown);
@@ -30,6 +34,7 @@ export function MobileNav({ items, cta }: MobileNavProps) {
   return (
     <div className="lg:hidden">
       <button
+        ref={toggleRef}
         type="button"
         aria-expanded={open}
         aria-controls="mobile-nav"

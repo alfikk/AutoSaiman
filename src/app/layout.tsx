@@ -44,7 +44,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="ru"
-      className={`${fontVariables} h-full scroll-smooth antialiased`}
+      className={`${fontVariables} h-full antialiased motion-safe:scroll-smooth`}
     >
       <body className="flex min-h-full flex-col bg-white font-sans text-ink">
         {children}
