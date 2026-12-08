@@ -244,7 +244,7 @@ export function ContactSection(props: ContactSectionProps) {
             key={branch.name}
             title={branch.address ?? branch.name}
             mapUrl={branch.mapUrl}
-            embedUrl={branch.mapEmbedUrl}
+            location={branch.location}
           />
         ))}
       </div>

@@ -44,6 +44,8 @@ const contentSecurityPolicy = {
     "data:",
     "blob:",
     "https://i.ytimg.com",
+    // Плитки карты OpenStreetMap в блоке «Контакты»
+    "https://tile.openstreetmap.org",
     ...yandexMetrika,
     ...googleAnalytics,
   ],
@@ -59,12 +61,6 @@ const contentSecurityPolicy = {
   "frame-src": [
     turnstile,
     "https://www.youtube-nocookie.com",
-    "https://2gis.com",
-    "https://*.2gis.com",
-    "https://2gis.kz",
-    "https://*.2gis.kz",
-    "https://2gis.ru",
-    "https://*.2gis.ru",
     "blob:",
     ...yandexMetrika,
   ],

@@ -35,12 +35,15 @@ export const branchSchema = z.strictObject({
   hours: text.optional(),
   phone: phone.optional(),
   mapUrl: httpsUrl,
-  /** Адрес карты для встраивания (виджет 2ГИС); без него — только ссылка. */
-  mapEmbedUrl: httpsUrl
-    .refine(
-      (url) => /^https:\/\/([\w-]+\.)*2gis\.(com|kz|ru)\//.test(url),
-      "нужен адрес виджета 2ГИС",
-    )
+  /**
+   * Точка на карте OpenStreetMap: широта и долгота, как в 2ГИС или Google
+   * Картах. Без неё вместо карты — заглушка со ссылкой на 2ГИС.
+   */
+  location: z
+    .strictObject({
+      lat: z.number().min(-90).max(90),
+      lon: z.number().min(-180).max(180),
+    })
     .optional(),
 });
 
