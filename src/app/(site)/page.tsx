@@ -15,6 +15,7 @@ import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
 import { requestCta, siteConfig } from "@/config/site";
 import { QuickPick } from "@/features/leads/components/quick-pick";
+import { whatsappMessageUrl } from "@/lib/whatsapp";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
@@ -69,7 +70,18 @@ export default function HomePage() {
         items={why.items}
       />
       <ServicesSection id="services" {...servicesContent} />
-      <Steps id="process" className="bg-surface" {...process} />
+      <Steps
+        id="process"
+        className="bg-surface"
+        title={process.title}
+        description={process.description}
+        steps={process.steps}
+        cta={
+          process.cta
+            ? { label: process.cta, href: whatsappMessageUrl("general") }
+            : undefined
+        }
+      />
       <ContactSection id="contacts" {...contacts} />
     </>
   );

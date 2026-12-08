@@ -152,6 +152,8 @@ export const homeFileSchema = z.strictObject({
     title: text,
     description: text.optional(),
     steps: z.array(featureSchema).min(2),
+    /** Кнопка под шагами: открывает WhatsApp с общим сообщением. */
+    cta: text.optional(),
   }),
   video: z
     .strictObject({
