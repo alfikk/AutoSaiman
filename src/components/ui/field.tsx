@@ -2,7 +2,7 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
-import { ChevronDownIcon } from "./icons";
+import { CaretDownIcon, ChevronDownIcon } from "./icons";
 
 const controlClassName = cn(
   "w-full rounded-btn border border-line-strong bg-white px-3.5 text-base text-ink",
@@ -17,7 +17,11 @@ export function Input({ className, ...props }: ComponentProps<"input">) {
   );
 }
 
-/** Список со стрелкой вместо системной: одинаково выглядит в Safari и Chrome. */
+/**
+ * Список со стрелкой вместо системной: одинаково выглядит в Safari и Chrome.
+ * Остаётся родным `<select>`: работает без JavaScript, на телефоне открывает
+ * системный выбор. Раскрытый список оформлен в globals.css (`.select-picker`).
+ */
 export function Select({
   className,
   children,
@@ -28,7 +32,7 @@ export function Select({
       <select
         className={cn(
           controlClassName,
-          "h-12 appearance-none pr-10",
+          "select-picker h-12 appearance-none pr-10",
           className,
         )}
         {...props}
@@ -36,6 +40,45 @@ export function Select({
         {children}
       </select>
       <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted" />
+    </div>
+  );
+}
+
+type PillSelectProps = ComponentProps<"select"> & {
+  /** Подпись для экранного диктора; на экране её заменяет первый пункт («Марка»). */
+  label: string;
+  /** Классы обёртки: ширина и место в ряду. */
+  className?: string;
+};
+
+/**
+ * Белая «таблетка» 40 px со стрелкой «▾» — списки первого экрана по макету.
+ * Ширина от 150 px и растёт под выбранный пункт («Land Cruiser Prado»).
+ */
+export function PillSelect({
+  id,
+  label,
+  className,
+  children,
+  ...props
+}: PillSelectProps) {
+  return (
+    <div className={cn("relative flex", className)}>
+      <label htmlFor={id} className="sr-only">
+        {label}
+      </label>
+      <select
+        id={id}
+        className={cn(
+          "select-picker h-10 w-full appearance-none rounded-full bg-white pr-9 pl-4 text-sm text-ink",
+          "field-sizing-content md:w-auto md:min-w-37.5",
+          "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white",
+        )}
+        {...props}
+      >
+        {children}
+      </select>
+      <CaretDownIcon className="pointer-events-none absolute top-1/2 right-4 -translate-y-1/2 text-muted" />
     </div>
   );
 }

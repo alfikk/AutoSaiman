@@ -298,6 +298,23 @@ export function ChevronDownIcon(props: IconProps) {
   );
 }
 
+/** Залитый треугольник «▾» 10×6 — стрелка списков на первом экране, как в макете. */
+export function CaretDownIcon(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 10 6"
+      width="10"
+      height="6"
+      fill="currentColor"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    >
+      <path d="M0 0h10L5 6z" />
+    </svg>
+  );
+}
+
 export function ArrowRightIcon(props: IconProps) {
   return (
     <Icon strokeWidth={2} {...props}>

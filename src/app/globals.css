@@ -87,3 +87,67 @@
     --gutter: 4rem;
   }
 }
+
+/*
+ * Раскрытый список у <select class="select-picker"> (компоненты Select и
+ * PillSelect): белая карточка со скруглением вместо системного меню.
+ * Работает в Chrome и Edge 135+; Safari и Firefox показывают обычный список,
+ * телефоны — системный выбор. Правило вне @layer, чтобы перебить appearance-none.
+ */
+@supports (appearance: base-select) {
+  .select-picker,
+  .select-picker::picker(select) {
+    appearance: base-select;
+  }
+
+  /* В этом режиме текст по умолчанию прижат к верху */
+  .select-picker {
+    align-items: center;
+  }
+
+  /* Свою стрелку рисует компонент */
+  .select-picker::picker-icon {
+    display: none;
+  }
+
+  /* Открывать вниз, если помещается; Chrome по умолчанию выбирает сторону, где больше места */
+  .select-picker::picker(select) {
+    position-try-order: normal;
+    margin-block: 0.375rem;
+    padding: 0.375rem;
+    max-block-size: min(20rem, 60dvh);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: #fff;
+    box-shadow: 0 14px 34px rgb(0 0 0 / 0.16);
+  }
+
+  .select-picker option {
+    padding: 0.5rem 0.75rem;
+    border-radius: var(--radius-btn);
+    color: var(--color-ink);
+  }
+
+  .select-picker option:hover,
+  .select-picker option:focus-visible {
+    background: var(--color-surface);
+    outline: none;
+  }
+
+  .select-picker option:checked {
+    font-weight: 600;
+  }
+
+  .select-picker option::checkmark {
+    display: none;
+  }
+
+  .select-picker optgroup {
+    font-weight: 600;
+    color: var(--color-muted);
+  }
+
+  .select-picker optgroup option {
+    font-weight: 400;
+  }
+}
