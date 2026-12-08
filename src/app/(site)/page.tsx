@@ -6,6 +6,7 @@ import { ContactSection } from "@/components/sections/contact-section";
 import { FactStrip } from "@/components/sections/fact-strip";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
+import { ServicesSection } from "@/components/sections/services-section";
 import { Steps } from "@/components/sections/steps";
 import { budgetContent } from "@/content/budget";
 import { categoriesContent } from "@/content/categories";
@@ -67,12 +68,7 @@ export default function HomePage() {
         intro={<FactStrip facts={why.facts} />}
         items={why.items}
       />
-      <FeatureGrid
-        id="services"
-        title={servicesContent.title}
-        description={servicesContent.description}
-        items={servicesContent.items.filter((service) => !service.hidden)}
-      />
+      <ServicesSection id="services" {...servicesContent} />
       <Steps id="process" className="bg-surface" {...process} />
       <ContactSection id="contacts" {...contacts} />
     </>
