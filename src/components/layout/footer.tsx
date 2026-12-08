@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Container } from "@/components/ui/container";
 import { mainNav, siteConfig } from "@/config/site";
 import { formatPhone, telHref } from "@/lib/phone";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { whatsappMessageUrl } from "@/lib/whatsapp";
 
 import { Logo } from "./logo";
 
@@ -22,7 +22,7 @@ export function Footer() {
     ...(phone ? [{ label: phone, href: telHref(phone) }] : []),
     {
       label: `WhatsApp ${formatPhone(siteConfig.whatsapp)}`,
-      href: whatsappUrl(),
+      href: whatsappMessageUrl("general"),
     },
     ...(email ? [{ label: email, href: `mailto:${email}` }] : []),
     ...socials

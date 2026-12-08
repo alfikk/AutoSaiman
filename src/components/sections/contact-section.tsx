@@ -2,7 +2,7 @@ import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/leads/components/lead-form";
 import { formatPhone, telHref } from "@/lib/phone";
-import { whatsappUrl } from "@/lib/whatsapp";
+import { whatsappMessageUrl } from "@/lib/whatsapp";
 
 export type ContactSectionProps = SectionHeadingProps & {
   id?: string;
@@ -19,7 +19,7 @@ export function ContactSection(props: ContactSectionProps) {
     {
       label: "WhatsApp",
       value: formatPhone(siteConfig.whatsapp),
-      href: whatsappUrl(),
+      href: whatsappMessageUrl("general"),
     },
     ...(email
       ? [{ label: "E-mail", value: email, href: `mailto:${email}` }]

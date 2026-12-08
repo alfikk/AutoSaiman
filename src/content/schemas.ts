@@ -45,6 +45,26 @@ export const siteFileSchema = z.strictObject({
   whatsapp: z
     .string()
     .regex(/^7\d{10}$/, "11 цифр без +, начиная с 7: 77089740484"),
+  /**
+   * Тексты сообщений в WhatsApp по шаблонам раздела 7 ТЗ. Метки в фигурных
+   * скобках подставляются из формы; пустое поле становится «…».
+   */
+  messages: z.strictObject({
+    /** Общая кнопка WhatsApp: шапка, подвал, контакты, плавающая кнопка. */
+    general: text,
+    /** Быстрый подбор на первом экране. */
+    pick: text.refine(
+      (value) =>
+        ["{brand}", "{model}", "{year}", "{part}"].every((label) =>
+          value.includes(label),
+        ),
+      "нужны метки {brand}, {model}, {year} и {part}",
+    ),
+    /** Кнопка «Узнать стоимость» в услугах. */
+    service: z
+      .string()
+      .includes("{service}", { message: "нужна метка {service}" }),
+  }),
   /** Телефон для звонков. Пока не задан, ссылки «Позвонить» на сайте нет. */
   phone: phone.optional(),
   email: z.email().optional(),
