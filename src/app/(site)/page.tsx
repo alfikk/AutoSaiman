@@ -7,6 +7,7 @@ import { FactStrip } from "@/components/sections/fact-strip";
 import { FaqSection } from "@/components/sections/faq-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
+import { ReviewsSection } from "@/components/sections/reviews-section";
 import { ServicesSection } from "@/components/sections/services-section";
 import { Steps } from "@/components/sections/steps";
 import { VideoSection } from "@/components/sections/video-section";
@@ -30,7 +31,7 @@ export const metadata: Metadata = {
 // id секций совпадают с якорями в `mainNav` (src/config/site.ts)
 export default function HomePage() {
   const productGroups = productsContent.groups.filter((group) => !group.hidden);
-  const { hero, why, process, video, contacts } = homeContent;
+  const { hero, why, process, video, reviews, contacts } = homeContent;
 
   return (
     <>
@@ -94,6 +95,15 @@ export default function HomePage() {
             : undefined
         }
       />
+      {/* Отзывы скрыты, пока нет трёх реальных — схема не даст включить меньше */}
+      {!reviews.hidden ? (
+        <ReviewsSection
+          id="reviews"
+          title={reviews.title}
+          description={reviews.description}
+          items={reviews.items}
+        />
+      ) : null}
       <FaqSection id="faq" {...faqContent} />
       <ContactSection id="contacts" className="bg-surface" {...contacts} />
     </>
