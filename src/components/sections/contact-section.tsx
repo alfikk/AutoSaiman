@@ -1,6 +1,8 @@
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/leads/components/lead-form";
+import { formatPhone, telHref } from "@/lib/phone";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 export type ContactSectionProps = SectionHeadingProps & {
   id?: string;
@@ -8,27 +10,32 @@ export type ContactSectionProps = SectionHeadingProps & {
 };
 
 export function ContactSection(props: ContactSectionProps) {
-  const { contacts } = siteConfig;
+  const { phone, email, socials, branches } = siteConfig;
 
   const items = [
+    ...(phone
+      ? [{ label: "Телефон", value: phone, href: telHref(phone) }]
+      : []),
     {
-      label: "Телефон",
-      value: (
-        <a href={contacts.phoneHref} className="hover:text-brand">
-          {contacts.phone}
-        </a>
-      ),
+      label: "WhatsApp",
+      value: formatPhone(siteConfig.whatsapp),
+      href: whatsappUrl(),
     },
-    {
-      label: "E-mail",
-      value: (
-        <a href={`mailto:${contacts.email}`} className="hover:text-brand">
-          {contacts.email}
-        </a>
-      ),
-    },
-    { label: "Адрес", value: contacts.address },
-    { label: "Время работы", value: contacts.workingHours },
+    ...(email
+      ? [{ label: "E-mail", value: email, href: `mailto:${email}` }]
+      : []),
+    ...socials
+      .filter((social) => social.id !== "whatsapp")
+      .map((social) => ({
+        label: social.label,
+        value: social.note ?? social.label,
+        href: social.url,
+      })),
+    ...branches.map((branch) => ({
+      label: "Где нас найти",
+      value: branch.address ?? `${branch.name} в 2ГИС`,
+      href: branch.mapUrl,
+    })),
   ];
 
   return (
@@ -36,10 +43,12 @@ export function ContactSection(props: ContactSectionProps) {
       <div className="grid gap-10 lg:grid-cols-5">
         <dl className="grid content-start gap-6 lg:col-span-2">
           {items.map((item) => (
-            <div key={item.label}>
+            <div key={item.href}>
               <dt className="text-sm text-muted">{item.label}</dt>
               <dd className="mt-1 text-lg font-semibold text-ink">
-                {item.value}
+                <a href={item.href} className="hover:text-brand">
+                  {item.value}
+                </a>
               </dd>
             </div>
           ))}

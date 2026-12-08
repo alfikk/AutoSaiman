@@ -1,0 +1,38 @@
+{
+  "name": "AutoSaiman",
+  "description": "Кузовные запчасти для Toyota, Lexus, Kia и Hyundai в Алматы: оригинал, б/у и аналоги. Подбор по VIN, ответ в WhatsApp, доставка по Казахстану.",
+  "tagline": "AutoSaiman — кузовные автозапчасти в Алматы с 2009 года.",
+  "whatsapp": "77089740484",
+  "socials": [
+    {
+      "id": "whatsapp",
+      "label": "WhatsApp",
+      "note": "Пришлите VIN, подберём деталь и назовём цену",
+      "url": "https://wa.me/77089740484"
+    },
+    {
+      "id": "telegram",
+      "label": "Telegram-канал",
+      "note": "Наличие и цены",
+      "url": "https://t.me/autosaimankzz"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "note": "До и после, разборы ДТП",
+      "url": "https://www.instagram.com/autosaiman.kz1"
+    },
+    {
+      "id": "tiktok",
+      "label": "TikTok",
+      "note": "Короткие видео с нашими деталями",
+      "url": "https://www.tiktok.com/@autosaiman.kz1"
+    }
+  ],
+  "branches": [
+    {
+      "name": "AutoSaiman, Алматы",
+      "mapUrl": "https://2gis.kz/almaty/geo/70000001100557269"
+    }
+  ]
+}

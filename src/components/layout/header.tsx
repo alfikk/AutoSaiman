@@ -3,6 +3,8 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { Container } from "@/components/ui/container";
 import { mainNav, siteConfig } from "@/config/site";
+import { formatPhone, telHref } from "@/lib/phone";
+import { whatsappUrl } from "@/lib/whatsapp";
 
 import { Logo } from "./logo";
 import { MobileNav } from "./mobile-nav";
@@ -30,10 +32,10 @@ export function Header() {
 
         <div className="flex items-center gap-4">
           <a
-            href={siteConfig.contacts.phoneHref}
+            href={siteConfig.phone ? telHref(siteConfig.phone) : whatsappUrl()}
             className="hidden text-sm font-semibold whitespace-nowrap text-ink lg:block"
           >
-            {siteConfig.contacts.phone}
+            {siteConfig.phone ?? formatPhone(siteConfig.whatsapp)}
           </a>
           <ButtonLink
             href="/#contacts"

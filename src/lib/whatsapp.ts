@@ -2,10 +2,10 @@ import { siteConfig } from "@/config/site";
 
 /**
  * Ссылка на чат WhatsApp с готовым текстом сообщения.
- * Номер берётся из `siteConfig.contacts.whatsapp`: сменить его — правка одной строки.
+ * Номер берётся из поля `whatsapp` в `src/content/site.json`: сменить его — правка одной строки.
  */
 export function whatsappUrl(text?: string) {
-  const chat = `https://wa.me/${siteConfig.contacts.whatsapp}`;
+  const chat = `https://wa.me/${siteConfig.whatsapp}`;
   return text ? `${chat}?text=${encodeURIComponent(text)}` : chat;
 }
 
