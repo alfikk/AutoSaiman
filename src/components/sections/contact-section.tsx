@@ -1,8 +1,10 @@
 import { Section, type SectionHeadingProps } from "@/components/ui/section";
 import { siteConfig } from "@/config/site";
 import { LeadForm } from "@/features/leads/components/lead-form";
+import { env } from "@/lib/env";
 import { formatPhone, telHref } from "@/lib/phone";
 import { whatsappMessageUrl } from "@/lib/whatsapp";
+import { serverEnv } from "@/server/env";
 
 export type ContactSectionProps = SectionHeadingProps & {
   id?: string;
@@ -58,7 +60,19 @@ export function ContactSection(props: ContactSectionProps) {
           id="request"
           className="scroll-mt-24 rounded-card bg-white p-6 ring-1 ring-line sm:p-8 lg:col-span-3"
         >
-          <LeadForm />
+          <h3 className="font-heading text-xl font-semibold text-ink">
+            Заявка на подбор детали
+          </h3>
+          <p className="mt-1 mb-6 text-sm text-muted">
+            Ответим в WhatsApp с вариантами и ценой.
+          </p>
+          <LeadForm
+            brands={siteConfig.brands}
+            parts={siteConfig.parts}
+            whatsappHref={whatsappMessageUrl("general")}
+            turnstileSiteKey={env.NEXT_PUBLIC_TURNSTILE_SITE_KEY}
+            photosEnabled={Boolean(serverEnv.BLOB_READ_WRITE_TOKEN)}
+          />
         </div>
       </div>
     </Section>
