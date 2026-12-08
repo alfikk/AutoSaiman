@@ -26,6 +26,9 @@
   --color-stock-order: #b4791a;
   --color-stock-order-text: #8f5f12; /* 5,5:1 на белом */
 
+  /* Бейдж «Бюджетный вариант» по ТЗ: жёлтый с чёрным текстом (13:1) */
+  --color-budget: #facc15;
+
   /* WhatsApp: фирменный зелёный и тёмный текст на нём (7,4:1) */
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1fba58;

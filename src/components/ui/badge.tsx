@@ -9,6 +9,8 @@ const variants = {
   dark: "bg-ink text-white",
   soft: "bg-brand-soft text-brand",
   neutral: "bg-surface text-ink",
+  /** «Бюджетный вариант» по ТЗ. */
+  budget: "bg-budget text-ink",
 } as const;
 
 type BadgeProps = ComponentProps<"span"> & {

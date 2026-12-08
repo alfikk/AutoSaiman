@@ -82,3 +82,26 @@ export const categoriesFileSchema = z.strictObject({
 });
 
 export type Category = z.output<typeof categorySchema>;
+
+/** Вариант по бюджету: оригинал, б/у оригинал, дубликат, бюджетный. */
+export const budgetOptionSchema = z.strictObject({
+  name: text,
+  description: text,
+  /** Цвет плашки: тёмная — оригинал, жёлтая — бюджетный вариант. */
+  tone: z.enum(["dark", "neutral", "soft", "budget"]),
+  /** Цена «от» в тенге. Только подтверждённая заказчиком; пока нет — не выводится. */
+  priceFrom: z.number().int().positive().optional(),
+});
+
+export const budgetFileSchema = z.strictObject({
+  title: text,
+  description: text.optional(),
+  /** Подпись кнопки под карточками. */
+  cta: text,
+  /** Текст сообщения в WhatsApp по кнопке. */
+  message: text,
+  items: z.array(budgetOptionSchema).min(2),
+});
+
+export type BudgetOption = z.output<typeof budgetOptionSchema>;
+export type BudgetContent = z.output<typeof budgetFileSchema>;
