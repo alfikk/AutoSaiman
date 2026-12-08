@@ -2,25 +2,29 @@
 
 import { z } from "zod";
 
-import { leadSchema, type LeadFormState } from "./schema";
+import {
+  leadFields,
+  leadSchema,
+  leadTexts,
+  type LeadFormState,
+} from "./schema";
 import { createLead } from "./service";
 
+/** Server Action формы подбора: проверка схемой и отправка через общий сервис. */
 export async function submitLead(
   _prevState: LeadFormState,
   formData: FormData,
 ): Promise<LeadFormState> {
-  const values = {
-    name: String(formData.get("name") ?? ""),
-    phone: String(formData.get("phone") ?? ""),
-    comment: String(formData.get("comment") ?? ""),
-  };
+  const values = Object.fromEntries(
+    leadFields.map((field) => [field, formData.get(field)?.toString()]),
+  );
 
   const parsed = leadSchema.safeParse(values);
 
   if (!parsed.success) {
     return {
       status: "error",
-      message: "Проверьте правильность заполнения полей",
+      message: leadTexts.invalid,
       errors: z.flattenError(parsed.error).fieldErrors,
       values,
     };
@@ -29,17 +33,9 @@ export async function submitLead(
   try {
     await createLead(parsed.data);
   } catch (error) {
-    console.error("[leads] не удалось создать заявку", error);
-    return {
-      status: "error",
-      message:
-        "Не удалось отправить заявку. Попробуйте позже или позвоните нам.",
-      values,
-    };
+    console.error("[leads] не удалось отправить заявку", error);
+    return { status: "error", message: leadTexts.failure, values };
   }
 
-  return {
-    status: "success",
-    message: "Спасибо! Мы свяжемся с вами в ближайшее время.",
-  };
+  return { status: "success", message: leadTexts.success };
 }

@@ -48,29 +48,45 @@ export function LeadForm({ className }: { className?: string }) {
         )}
       </Field>
 
-      <Field
-        id="lead-comment"
-        name="comment"
-        label="Комментарий"
-        error={errors?.comment?.[0]}
-      >
+      <Field id="lead-city" name="city" label="Город" error={errors?.city?.[0]}>
         {(props) => (
-          <Textarea
+          <Input
             {...props}
-            placeholder="Марка, модель авто или ваш вопрос"
-            defaultValue={values?.comment}
+            autoComplete="address-level2"
+            required
+            defaultValue={values?.city}
           />
         )}
       </Field>
 
-      <div className="grid gap-3">
-        <Button type="submit" disabled={pending}>
-          {pending ? "Отправляем…" : "Отправить заявку"}
-        </Button>
-        <p className="text-xs text-muted">
-          Нажимая кнопку, вы соглашаетесь на обработку персональных данных.
-        </p>
-      </div>
+      <Field
+        id="lead-description"
+        name="description"
+        label="Какая деталь нужна"
+        error={errors?.description?.[0]}
+      >
+        {(props) => (
+          <Textarea
+            {...props}
+            placeholder="Марка, модель, год и деталь"
+            defaultValue={values?.description}
+          />
+        )}
+      </Field>
+
+      <label className="flex items-start gap-3 text-sm text-muted">
+        <input
+          type="checkbox"
+          name="consent"
+          required
+          className="mt-0.5 size-4"
+        />
+        Отправляя форму, вы соглашаетесь на обработку персональных данных.
+      </label>
+
+      <Button type="submit" disabled={pending}>
+        {pending ? "Отправляем…" : "Отправить заявку"}
+      </Button>
 
       <p
         aria-live="polite"

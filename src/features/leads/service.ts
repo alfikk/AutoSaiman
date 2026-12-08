@@ -1,8 +1,8 @@
 import "server-only";
 
-import type { LeadInput } from "./schema";
+import type { LeadData } from "./schema";
 
-export type Lead = LeadInput & {
+export type Lead = LeadData & {
   id: string;
   createdAt: Date;
 };
@@ -14,7 +14,7 @@ export type Lead = LeadInput & {
  *
  * TODO: сохранить в БД и/или отправить уведомление (Telegram, CRM, e-mail).
  */
-export async function createLead(input: LeadInput): Promise<Lead> {
+export async function createLead(input: LeadData): Promise<Lead> {
   const lead: Lead = {
     ...input,
     id: crypto.randomUUID(),

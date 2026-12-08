@@ -17,7 +17,7 @@ export async function POST(request: Request) {
   if (!parsed.success) {
     return Response.json(
       {
-        error: "Validation failed",
+        error: "Проверьте поля заявки",
         details: z.flattenError(parsed.error).fieldErrors,
       },
       { status: 422 },
