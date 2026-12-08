@@ -29,6 +29,8 @@ export const socialSchema = z.strictObject({
 /** Точка продаж. Без адреса и часов — только ссылка на карту (вопрос 5 плана). */
 export const branchSchema = z.strictObject({
   name: text,
+  /** Город: «Алматы — как нас найти» в верхней полосе, адрес в разметке для поисковиков. */
+  city: text,
   address: text.optional(),
   hours: text.optional(),
   phone: phone.optional(),
@@ -126,6 +128,13 @@ export const homeFileSchema = z.strictObject({
   hero: z.strictObject({
     title: text,
     subtitle: text,
+    /** Фон первого экрана в `public/images/`: от 1920 px по ширине, JPG или WebP. */
+    image: z
+      .string()
+      .regex(
+        /^\/images\/[a-z0-9-]+\.(jpg|jpeg|png|webp)$/,
+        "нужен путь вида /images/hero.jpg",
+      ),
     /** Быстрый подбор: подпись кнопки и ссылка на полную форму под ней. */
     pick: z.strictObject({ submit: text, vinLink: text }),
   }),

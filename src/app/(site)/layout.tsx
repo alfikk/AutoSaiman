@@ -1,5 +1,6 @@
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { TopBar } from "@/components/layout/top-bar";
 
 /**
  * Layout публичной части сайта (шапка + подвал).
@@ -10,6 +11,7 @@ import { Header } from "@/components/layout/header";
 export default function SiteLayout({ children }: LayoutProps<"/">) {
   return (
     <>
+      <TopBar />
       <Header />
       <main id="main" className="flex-1">
         {children}

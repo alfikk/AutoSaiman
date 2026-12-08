@@ -2,6 +2,8 @@ import type { ComponentProps, ReactNode } from "react";
 
 import { cn } from "@/lib/utils";
 
+import { ChevronDownIcon } from "./icons";
+
 const controlClassName = cn(
   "w-full rounded-btn border border-line bg-white px-3.5 text-base text-ink",
   "transition-colors placeholder:text-muted",
@@ -12,6 +14,29 @@ const controlClassName = cn(
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return (
     <input className={cn(controlClassName, "h-12", className)} {...props} />
+  );
+}
+
+/** Список со стрелкой вместо системной: одинаково выглядит в Safari и Chrome. */
+export function Select({
+  className,
+  children,
+  ...props
+}: ComponentProps<"select">) {
+  return (
+    <div className="relative">
+      <select
+        className={cn(
+          controlClassName,
+          "h-12 appearance-none pr-10",
+          className,
+        )}
+        {...props}
+      >
+        {children}
+      </select>
+      <ChevronDownIcon className="pointer-events-none absolute top-1/2 right-3 size-5 -translate-y-1/2 text-muted" />
+    </div>
   );
 }
 

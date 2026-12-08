@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Fragment } from "react";
 
+import { BrandStrip } from "@/components/sections/brand-strip";
 import { ContactSection } from "@/components/sections/contact-section";
 import { FeatureGrid } from "@/components/sections/feature-grid";
 import { Hero } from "@/components/sections/hero";
@@ -10,6 +11,8 @@ import { categoriesContent } from "@/content/categories";
 import { homeContent } from "@/content/home";
 import { productsContent } from "@/content/products";
 import { servicesContent } from "@/content/services";
+import { requestCta, siteConfig } from "@/config/site";
+import { QuickPick } from "@/features/leads/components/quick-pick";
 import { BudgetSection } from "@/features/products/components/budget-section";
 import { CategoryGrid } from "@/features/products/components/category-grid";
 import { ProductSection } from "@/features/products/components/product-section";
@@ -25,13 +28,20 @@ export default function HomePage() {
 
   return (
     <>
-      <Hero
-        title={hero.title}
-        subtitle={hero.subtitle}
-        primaryCta={{ label: hero.pick.vinLink, href: "/#contacts" }}
-        highlights={why.facts
-          .filter((fact) => !fact.hidden)
-          .map((fact) => `${fact.value} ${fact.label}`)}
+      <Hero title={hero.title} subtitle={hero.subtitle} image={hero.image}>
+        <QuickPick
+          brands={siteConfig.brands}
+          parts={siteConfig.parts}
+          whatsapp={siteConfig.whatsapp}
+          template={siteConfig.messages.pick}
+          submitLabel={hero.pick.submit}
+          fallback={{ label: hero.pick.vinLink, href: requestCta.href }}
+        />
+      </Hero>
+      <BrandStrip
+        title={homeContent.brands.title}
+        brands={siteConfig.brands}
+        href="/#new"
       />
       <CategoryGrid {...categoriesContent} />
       {/* Ряды товаров чередуют фон: серый, белый, серый… */}

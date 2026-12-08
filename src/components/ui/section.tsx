@@ -24,7 +24,7 @@ export function Section({
     // scroll-mt — чтобы якорь не прятался под липкой шапкой;
     // шаг между секциями по макету — 80 px, на телефоне 48 px
     <section
-      className={cn("scroll-mt-16 py-12 md:py-20", className)}
+      className={cn("scroll-mt-16 py-12 md:scroll-mt-18 md:py-20", className)}
       {...props}
     >
       <Container>
