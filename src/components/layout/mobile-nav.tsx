@@ -1,25 +1,41 @@
 "use client";
 
 import Link from "next/link";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 import { buttonVariants } from "@/components/ui/button";
 import { CloseIcon, MenuIcon } from "@/components/ui/icons";
 import type { LinkItem } from "@/types/common";
 
-export function MobileNav({ items }: { items: LinkItem[] }) {
+type MobileNavProps = {
+  items: LinkItem[];
+  /** Кнопка под пунктами меню: «Подобрать по VIN». */
+  cta: LinkItem;
+};
+
+/** Бургер-меню ниже 1024 px. Закрывается по пункту меню и по Esc. */
+export function MobileNav({ items, cta }: MobileNavProps) {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
 
+  useEffect(() => {
+    if (!open) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+  }, [open]);
+
   return (
-    <div className="md:hidden">
+    <div className="lg:hidden">
       <button
         type="button"
         aria-expanded={open}
         aria-controls="mobile-nav"
         aria-label={open ? "Закрыть меню" : "Открыть меню"}
         onClick={() => setOpen((value) => !value)}
-        className="inline-flex size-10 items-center justify-center rounded-btn text-ink hover:bg-surface"
+        className="inline-flex size-10 items-center justify-center rounded-btn text-ink hover:bg-surface focus-visible:outline-2 focus-visible:outline-brand"
       >
         {open ? (
           <CloseIcon className="size-6" />
@@ -32,7 +48,7 @@ export function MobileNav({ items }: { items: LinkItem[] }) {
         <nav
           id="mobile-nav"
           aria-label="Мобильная навигация"
-          className="absolute inset-x-0 top-full border-b border-line bg-white shadow-lg"
+          className="absolute inset-x-0 top-full max-h-[calc(100dvh-4rem)] overflow-y-auto border-b border-line bg-white shadow-lg"
         >
           <ul className="flex flex-col px-4 py-2">
             {items.map((item) => (
@@ -49,11 +65,11 @@ export function MobileNav({ items }: { items: LinkItem[] }) {
           </ul>
           <div className="border-t border-line p-4">
             <Link
-              href="/#contacts"
+              href={cta.href}
               onClick={close}
               className={buttonVariants({ className: "w-full" })}
             >
-              Оставить заявку
+              {cta.label}
             </Link>
           </div>
         </nav>
