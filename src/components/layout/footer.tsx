@@ -1,4 +1,3 @@
-import { cacheLife } from "next/cache";
 import Link from "next/link";
 
 import { Container } from "@/components/ui/container";
@@ -9,19 +8,11 @@ import { whatsappMessageUrl } from "@/lib/whatsapp";
 
 import { Logo } from "./logo";
 
-// С включёнными Cache Components текущее время нельзя читать при пререндере
-// без явного кэширования: год вычисляется один раз и обновляется раз в сутки.
-async function CurrentYear() {
-  "use cache";
-  cacheLife("days");
-  return <>{new Date().getFullYear()}</>;
-}
-
 const linkClass = "transition-colors hover:text-white";
 
 /**
  * Подвал (ТЗ, блок 13): логотип и строка «…с 2009 года», меню, соцсети,
- * контакты, реквизиты и ссылка на политику; год — автоматически.
+ * контакты, реквизиты и ссылка на политику.
  * Шаблонных Quick Links, адреса в Лондоне и чужих контактов из макета нет.
  */
 export function Footer() {
@@ -116,7 +107,7 @@ export function Footer() {
         {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала ссылки */}
         <Container className="flex flex-col gap-2 pt-6 pb-24 text-xs sm:flex-row sm:items-center sm:justify-between md:pb-28">
           <p>
-            © <CurrentYear /> {siteConfig.name}
+            © {siteConfig.name}
             {legal ? `. ${legal.company}, БИН ${legal.bin}` : null}
           </p>
           <Link href="/privacy" className={linkClass}>
