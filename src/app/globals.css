@@ -151,6 +151,31 @@
   }
 }
 
+/*
+ * Вопросы и ответы: ответ плавно раскрывается и сворачивается.
+ * Высота анимируется до auto (interpolate-size), а скрытие ждёт конца
+ * анимации (content-visibility с allow-discrete). Где браузер этого не
+ * умеет, ответ просто появляется; при «уменьшить движение» — тоже.
+ */
+@media (prefers-reduced-motion: no-preference) {
+  .faq-item {
+    interpolate-size: allow-keywords;
+  }
+  .faq-item::details-content {
+    block-size: 0;
+    overflow-y: clip;
+    opacity: 0;
+    transition:
+      block-size 0.3s ease,
+      opacity 0.3s ease,
+      content-visibility 0.3s allow-discrete;
+  }
+  .faq-item[open]::details-content {
+    block-size: auto;
+    opacity: 1;
+  }
+}
+
 /* Подпись источников карты (MapLibre) справа, слева место под кнопку «Маршрут в 2ГИС» */
 .maplibregl-map {
   container-type: inline-size;
