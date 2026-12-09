@@ -28,7 +28,6 @@ const data: LeadData = {
   name: "Айдар",
   phone: "+77089740484",
   city: "Алматы",
-  consent: true,
   photos: [],
   brand: undefined,
   model: undefined,

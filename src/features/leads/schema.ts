@@ -13,7 +13,6 @@ export const leadTexts = {
   vinHint: "VIN — 17 символов. Его можно найти в документах на автомобиль.",
   noVin: "Не знаете VIN? Напишите марку, модель и год — тоже подберём.",
   vinError: "Проверьте VIN: в нём 17 символов, без букв I, O и Q.",
-  consent: "Отправляя форму, вы соглашаетесь на обработку персональных данных.",
   success: "Спасибо, заявка принята. Ответим в WhatsApp.",
   failure: "Не получилось отправить. Напишите нам в WhatsApp — ответим сразу.",
   invalid: "Проверьте поля, отмеченные красным.",
@@ -104,14 +103,6 @@ export const leadSchema = z.object({
     .trim()
     .min(2, "Укажите город — от него зависит доставка")
     .max(60, "Не более 60 символов"),
-  /** Отдельная галочка, по умолчанию не отмечена: «on» из формы или true из API. */
-  consent: z
-    .unknown()
-    .refine(
-      (value) => value === "on" || value === true,
-      "Отметьте согласие на обработку персональных данных",
-    )
-    .transform(() => true as const),
   /** Страница, с которой пришла заявка: для таблицы и аналитики. */
   page: optionalText(200),
   photos: z
@@ -138,7 +129,6 @@ export const leadFields = [
   "name",
   "phone",
   "city",
-  "consent",
   "page",
 ] as const satisfies readonly LeadField[];
 

@@ -30,8 +30,8 @@ type LeadFormProps = {
 const OTHER_BRAND = "Другая марка";
 
 /**
- * Форма подбора (ТЗ, раздел 9): автомобиль, деталь, контакты, согласие.
- * Обязательны имя, телефон, город и согласие; VIN проверяется, если указан.
+ * Форма подбора (ТЗ, раздел 9): автомобиль, деталь, контакты.
+ * Обязательны имя, телефон и город; VIN проверяется, если указан.
  */
 export function LeadForm({
   brands,
@@ -255,28 +255,6 @@ export function LeadForm({
           />
         )}
       </Field>
-
-      <div className="grid gap-1.5 sm:col-span-2">
-        <label className="flex items-start gap-3 text-sm text-ink">
-          <input
-            type="checkbox"
-            name="consent"
-            required
-            defaultChecked={values?.consent === "on"}
-            aria-invalid={errors?.consent ? true : undefined}
-            aria-describedby={
-              errors?.consent ? "lead-consent-error" : undefined
-            }
-            className="mt-0.5 size-5 shrink-0 accent-brand"
-          />
-          <span>{leadTexts.consent}</span>
-        </label>
-        {errors?.consent ? (
-          <p id="lead-consent-error" className="text-sm text-brand">
-            {errors.consent[0]}
-          </p>
-        ) : null}
-      </div>
 
       {turnstileSiteKey ? (
         <Turnstile siteKey={turnstileSiteKey} resetKey={state} />

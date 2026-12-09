@@ -15,7 +15,6 @@ const lead: Lead = {
   name: "Айдар <b>",
   phone: "+77089740484",
   city: "Алматы",
-  consent: true,
   brand: "Toyota",
   model: "Camry",
   year: "2018",

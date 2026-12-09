@@ -6,7 +6,6 @@ const required = {
   name: "Айдар",
   phone: "+7 (708) 974-04-84",
   city: "Алматы",
-  consent: "on",
 };
 
 const photo = (name: string) =>
@@ -43,7 +42,7 @@ describe("normalizePhone", () => {
 });
 
 describe("leadSchema", () => {
-  it("принимает минимальную заявку: имя, телефон, город, согласие", () => {
+  it("принимает минимальную заявку: имя, телефон, город", () => {
     const lead = leadSchema.parse({
       ...required,
       brand: "",
@@ -54,7 +53,6 @@ describe("leadSchema", () => {
       name: "Айдар",
       phone: "+77089740484",
       city: "Алматы",
-      consent: true,
       brand: undefined,
       vin: undefined,
       page: "/",
@@ -62,22 +60,17 @@ describe("leadSchema", () => {
     });
   });
 
-  it("без имени, телефона, города и согласия — ошибки на русском", () => {
+  it("без имени, телефона и города — ошибки на русском", () => {
     expect(errorsOf({})).toEqual({
       name: "Напишите, как к вам обращаться",
       phone: "Укажите телефон",
       city: "Укажите город — от него зависит доставка",
-      consent: "Отметьте согласие на обработку персональных данных",
     });
   });
 
-  it("согласие из API — true, из формы — «on»; другое не подходит", () => {
-    expect(leadSchema.safeParse({ ...required, consent: true }).success).toBe(
-      true,
-    );
-    expect(errorsOf({ ...required, consent: "false" })).toHaveProperty(
-      "consent",
-    );
+  it("поле consent от старых клиентов API не мешает и отбрасывается", () => {
+    const lead = leadSchema.parse({ ...required, consent: "on" });
+    expect(lead).not.toHaveProperty("consent");
   });
 
   it("VIN приводит к заглавным и убирает пробелы и дефисы", () => {
