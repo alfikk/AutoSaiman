@@ -34,13 +34,12 @@ export function FloatingWhatsApp({ href }: { href: string }) {
       data-track="whatsapp"
       data-track-block="floating"
       className={cn(
-        "fixed right-4 bottom-4 z-50 flex h-14 min-w-14 items-center justify-center rounded-full bg-whatsapp px-3.5 text-whatsapp-ink shadow-lg transition-all duration-300 hover:bg-whatsapp-hover motion-reduce:transition-none md:right-6 md:bottom-6",
+        "fixed right-4 bottom-4 z-50 flex h-14 min-w-14 items-center justify-center rounded-full bg-whatsapp px-3.5 text-white shadow-lg transition-all duration-300 hover:bg-whatsapp-hover motion-reduce:transition-none md:right-6 md:bottom-6",
         "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink",
         expanded && "md:gap-3 md:px-5",
       )}
     >
-      {/* Белый значок, как у самого WhatsApp; подпись рядом остаётся тёмной ради контраста */}
-      <WhatsAppIcon className="size-7 shrink-0 text-white" />
+      <WhatsAppIcon className="size-7 shrink-0" />
       <span
         aria-hidden="true"
         className={cn(
