@@ -12,6 +12,8 @@ const variants = {
   /** Второе действие на тёмном фоне или фото. */
   outlineLight: "border border-white/40 text-white hover:bg-white/10",
   whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-hover",
+  /** Ссылки на 2ГИС: фирменный зелёный. */
+  twogis: "bg-twogis text-white hover:bg-twogis-hover",
 } as const;
 
 const sizes = {

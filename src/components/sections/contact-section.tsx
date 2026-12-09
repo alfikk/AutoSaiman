@@ -245,6 +245,7 @@ export function ContactSection(props: ContactSectionProps) {
             title={branch.address ?? branch.name}
             mapUrl={branch.mapUrl}
             location={branch.location}
+            esriApiKey={env.NEXT_PUBLIC_ESRI_API_KEY}
           />
         ))}
       </div>
