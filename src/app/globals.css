@@ -34,6 +34,10 @@
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1fba58;
 
+  /* 2ГИС: зелёный из логотипа 2022 года, кнопки «Маршрут в 2ГИС» */
+  --color-twogis: #29b24a;
+  --color-twogis-hover: #239940;
+
   /* Сетка: колонка контента 1312 px, поля по краям — переменная --gutter ниже */
   --container-content: 82rem;
 

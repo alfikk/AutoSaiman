@@ -6,7 +6,7 @@ import type { Map as LeafletMap } from "leaflet";
 import { useEffect, useRef } from "react";
 
 import { buttonVariants } from "./button";
-import { MapPinIcon } from "./icons";
+import { MapPinIcon, TwoGisIcon } from "./icons";
 
 type MapEmbedProps = {
   /** Подпись точки на карте: адрес или название. */
@@ -121,11 +121,12 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
         rel="noopener noreferrer"
         data-track="map"
         className={buttonVariants({
-          variant: "dark",
+          variant: "twogis",
           size: "sm",
           className: "absolute bottom-3 left-3 z-1000 shadow-lg",
         })}
       >
+        <TwoGisIcon className="size-5 shrink-0" />
         Маршрут в 2ГИС
       </a>
     </div>
@@ -150,11 +151,12 @@ function MapPlaceholder({ title, mapUrl }: Omit<MapEmbedProps, "location">) {
         rel="noopener noreferrer"
         data-track="map"
         className={buttonVariants({
-          variant: "dark",
+          variant: "twogis",
           size: "sm",
           className: "relative",
         })}
       >
+        <TwoGisIcon className="size-5 shrink-0" />
         Открыть карту 2ГИС
       </a>
     </div>
