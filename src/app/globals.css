@@ -37,10 +37,9 @@
   --color-make-kia: #05141f;
   --color-make-hyundai: #002c5f;
 
-  /* WhatsApp: фирменный зелёный и тёмный текст на нём (7,4:1) */
+  /* WhatsApp: фирменный зелёный, текст на нём белый, как у самого WhatsApp */
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1fba58;
-  --color-whatsapp-ink: #0a2f18;
 
   /* Сетка: колонка контента 1312 px, поля по краям — переменная --gutter ниже */
   --container-content: 82rem;

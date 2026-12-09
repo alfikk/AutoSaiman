@@ -11,7 +11,7 @@ const variants = {
   outline: "border border-line bg-white text-ink hover:border-ink",
   /** Второе действие на тёмном фоне или фото. */
   outlineLight: "border border-white/40 text-white hover:bg-white/10",
-  whatsapp: "bg-whatsapp text-whatsapp-ink hover:bg-whatsapp-hover",
+  whatsapp: "bg-whatsapp text-white hover:bg-whatsapp-hover",
 } as const;
 
 const sizes = {
