@@ -68,9 +68,12 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
           .zoom({ zoomInTitle: "Приблизить", zoomOutTitle: "Отдалить" })
           .addTo(map);
         map.attributionControl.setPrefix(false);
-        L.tileLayer(TILES, { maxZoom: 19, attribution: ATTRIBUTION }).addTo(
-          map,
-        );
+        // Плитки серые, чтобы метка и кнопка 2ГИС выделялись на карте
+        L.tileLayer(TILES, {
+          maxZoom: 19,
+          attribution: ATTRIBUTION,
+          className: "grayscale",
+        }).addTo(map);
         L.marker([lat, lon], {
           icon: L.divIcon({
             html: PIN,
