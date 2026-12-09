@@ -9,17 +9,18 @@ type VideoSectionProps = {
   youtubeId: string;
 };
 
-/** Блок видео из вёрстки: ролик о работе AutoSaiman, плеер грузится по клику. */
+/**
+ * Блок видео по вёрстке: заголовок и подзаголовок слева, плеер 16:9
+ * на всю ширину контейнера. Сам плеер грузится по клику.
+ */
 export function VideoSection({
   youtubeId,
   title,
   ...sectionProps
 }: VideoSectionProps) {
   return (
-    <Section title={title} align="center" {...sectionProps}>
-      <div className="mx-auto max-w-4xl">
-        <YouTubePlayer videoId={youtubeId} title={title} />
-      </div>
+    <Section title={title} {...sectionProps}>
+      <YouTubePlayer videoId={youtubeId} title={title} />
     </Section>
   );
 }

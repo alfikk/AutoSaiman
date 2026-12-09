@@ -76,7 +76,9 @@
   },
   "video": {
     "title": "AutoSaiman в работе",
-    "hidden": true
+    "description": "Как мы подбираем, проверяем и упаковываем детали перед отправкой",
+    "youtubeId": "aqz-KE-bpKQ",
+    "hidden": false
   },
   "reviews": {
     "title": "Отзывы клиентов",

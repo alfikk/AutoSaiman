@@ -66,7 +66,7 @@ export default function HomePage() {
           {group.id === "new" ? <BudgetSection {...budgetContent} /> : null}
         </Fragment>
       ))}
-      {/* Видео скрыто полем hidden, пока заказчик не даст ссылку на ролик */}
+      {/* Видео: поле hidden в home.json прячет блок целиком */}
       {!video.hidden && video.youtubeId ? (
         <VideoSection
           id="video"
