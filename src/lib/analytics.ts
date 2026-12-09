@@ -8,7 +8,6 @@ export type AnalyticsEvent =
   | "whatsapp_click"
   | "call_click"
   | "social_click"
-  | "brand_click"
   | "map_open"
   | "lead_submit"
   | "lead_error";
@@ -46,8 +45,6 @@ export function eventFromElement(
       return ["call_click", {}];
     case "social":
       return ["social_click", { network: label ?? "unknown" }];
-    case "brand":
-      return ["brand_click", { brand: label ?? "unknown" }];
     case "map":
       return ["map_open", {}];
     default:
