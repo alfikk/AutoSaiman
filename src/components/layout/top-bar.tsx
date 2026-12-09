@@ -23,7 +23,7 @@ export function TopBar() {
   const channels = socials.filter((social) => social.id !== "whatsapp");
 
   return (
-    <div className="bg-bar text-sm">
+    <div className="bg-ink text-sm">
       <Container className="flex h-9 items-center justify-between gap-6">
         <ul className="flex min-w-0 items-center gap-5">
           {phone ? (
