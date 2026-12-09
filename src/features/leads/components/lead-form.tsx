@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useActionState, useEffect, useState } from "react";
 
@@ -270,17 +269,7 @@ export function LeadForm({
             }
             className="mt-0.5 size-5 shrink-0 accent-brand"
           />
-          <span>
-            Отправляя форму, вы соглашаетесь на{" "}
-            <Link
-              href="/privacy"
-              target="_blank"
-              className="underline underline-offset-2 hover:text-brand"
-            >
-              обработку персональных данных
-            </Link>
-            .
-          </span>
+          <span>{leadTexts.consent}</span>
         </label>
         {errors?.consent ? (
           <p id="lead-consent-error" className="text-sm text-brand">
