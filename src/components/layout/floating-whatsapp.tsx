@@ -39,7 +39,8 @@ export function FloatingWhatsApp({ href }: { href: string }) {
         expanded && "md:gap-3 md:px-5",
       )}
     >
-      <WhatsAppIcon className="size-7 shrink-0" />
+      {/* Белый значок, как у самого WhatsApp; подпись рядом остаётся тёмной ради контраста */}
+      <WhatsAppIcon className="size-7 shrink-0 text-white" />
       <span
         aria-hidden="true"
         className={cn(
