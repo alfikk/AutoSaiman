@@ -35,7 +35,8 @@ export function Footer() {
 
   return (
     <footer className="bg-ink text-white/75">
-      <Container className="grid gap-10 py-12 md:grid-cols-2 lg:grid-cols-4 lg:py-16">
+      {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала контакты */}
+      <Container className="grid gap-10 pt-12 pb-24 md:grid-cols-2 md:pb-28 lg:grid-cols-4 lg:pt-16">
         <div className="lg:col-span-2">
           <Logo tone="inverse" />
           <p className="mt-4 max-w-sm text-sm">{siteConfig.tagline}</p>
@@ -64,6 +65,11 @@ export function Footer() {
               );
             })}
           </ul>
+          {legal ? (
+            <p className="mt-6 text-xs">
+              {legal.company}, БИН {legal.bin}
+            </p>
+          ) : null}
         </div>
 
         <nav aria-label="Навигация в подвале">
@@ -102,16 +108,6 @@ export function Footer() {
           </ul>
         </div>
       </Container>
-
-      <div className="border-t border-white/10">
-        {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала строку «©» */}
-        <Container className="pt-6 pb-24 text-xs md:pb-28">
-          <p>
-            © {siteConfig.name}
-            {legal ? `. ${legal.company}, БИН ${legal.bin}` : null}
-          </p>
-        </Container>
-      </div>
     </footer>
   );
 }
