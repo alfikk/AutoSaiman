@@ -16,10 +16,6 @@ describe("eventFromElement", () => {
       { track: "social", trackLabel: "instagram" },
       ["social_click", { network: "instagram" }],
     ],
-    [
-      { track: "brand", trackLabel: "Lexus" },
-      ["brand_click", { brand: "Lexus" }],
-    ],
     [{ track: "map" }, ["map_open", {}]],
   ])("%o → событие из ТЗ", (dataset, expected) => {
     expect(eventFromElement(element(dataset))).toEqual(expected);

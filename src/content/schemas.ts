@@ -164,7 +164,6 @@ export const homeFileSchema = z.strictObject({
     /** Быстрый подбор: подпись кнопки. */
     pick: z.strictObject({ submit: text }),
   }),
-  brands: z.strictObject({ title: text }),
   why: z.strictObject({
     title: text,
     description: text.optional(),

@@ -31,12 +31,6 @@
   /* Бейдж «Бюджетный вариант» по ТЗ: жёлтый с чёрным текстом (13:1) */
   --color-budget: #facc15;
 
-  /* Цвета марок для полосы «Работаем с…»: знак серый, при наведении — свой цвет */
-  --color-make-toyota: #eb0a1e;
-  --color-make-lexus: #1a1a1a;
-  --color-make-kia: #05141f;
-  --color-make-hyundai: #002c5f;
-
   /* WhatsApp: фирменный зелёный, текст на нём белый, как у самого WhatsApp */
   --color-whatsapp: #25d366;
   --color-whatsapp-hover: #1fba58;
