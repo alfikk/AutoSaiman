@@ -44,7 +44,8 @@ const contentSecurityPolicy = {
     "data:",
     "blob:",
     "https://i.ytimg.com",
-    // Плитки карты OpenStreetMap в блоке «Контакты»
+    // Плитки карты в блоке «Контакты»: Esri, а без ключа — OpenStreetMap
+    "https://static-map-tiles-api.arcgis.com",
     "https://tile.openstreetmap.org",
     ...yandexMetrika,
     ...googleAnalytics,

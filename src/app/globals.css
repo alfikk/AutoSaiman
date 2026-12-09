@@ -163,3 +163,22 @@
   font-weight: 600;
   box-shadow: 0 6px 20px rgb(0 0 0 / 0.16);
 }
+
+/*
+ * Подпись поставщиков карты: у Esri она длинная. В одну строку с многоточием,
+ * слева место под кнопку «Маршрут в 2ГИС»; целиком — при наведении или фокусе.
+ */
+.leaflet-container .leaflet-bottom.leaflet-right {
+  max-width: calc(100% - 13rem);
+}
+.leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-attribution {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.leaflet-container
+  .leaflet-bottom.leaflet-right
+  .leaflet-control-attribution:is(:hover, :focus-within) {
+  white-space: normal;
+}

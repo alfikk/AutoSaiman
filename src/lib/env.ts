@@ -16,6 +16,12 @@ const publicEnvSchema = z.object({
   NEXT_PUBLIC_SITE_URL: z.url().default("http://localhost:3000"),
   /** Ключ сайта Cloudflare Turnstile. Без него капча в форме не показывается. */
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: optionalKey,
+  /**
+   * Ключ ArcGIS Location Platform для светло-серой карты Esri. Виден в браузере,
+   * поэтому в кабинете Esri его ограничивают доменом сайта. Без ключа карта
+   * берётся из OpenStreetMap.
+   */
+  NEXT_PUBLIC_ESRI_API_KEY: optionalKey,
   /** Номер счётчика Яндекс Метрики: только цифры. */
   NEXT_PUBLIC_YM_ID: z.preprocess(
     (value) => (value === "" ? undefined : value),
@@ -39,6 +45,7 @@ const publicEnvSchema = z.object({
 export const env = publicEnvSchema.parse({
   NEXT_PUBLIC_SITE_URL: process.env.NEXT_PUBLIC_SITE_URL,
   NEXT_PUBLIC_TURNSTILE_SITE_KEY: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  NEXT_PUBLIC_ESRI_API_KEY: process.env.NEXT_PUBLIC_ESRI_API_KEY,
   NEXT_PUBLIC_YM_ID: process.env.NEXT_PUBLIC_YM_ID,
   NEXT_PUBLIC_GA_ID: process.env.NEXT_PUBLIC_GA_ID,
 });

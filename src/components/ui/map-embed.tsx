@@ -7,6 +7,7 @@ import { useEffect, useRef } from "react";
 
 import { buttonVariants } from "./button";
 import { MapPinIcon, TwoGisIcon } from "./icons";
+import { basemap } from "./map-tiles";
 
 type MapEmbedProps = {
   /** Подпись точки на карте: адрес или название. */
@@ -15,24 +16,28 @@ type MapEmbedProps = {
   mapUrl: string;
   /** Координаты точки. Без них вместо карты — заглушка со ссылкой на 2ГИС. */
   location?: { lat: number; lon: number };
+  /** Ключ Esri: с ним карта светло-серая Esri, без него — OpenStreetMap в сером. */
+  esriApiKey?: string;
 };
 
-const TILES = "https://tile.openstreetmap.org/{z}/{x}/{y}.png";
-// Подпись обязательна по правилам OpenStreetMap
-const ATTRIBUTION =
-  '&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer">OpenStreetMap</a>';
 const ZOOM = 16;
 
 /** Метка в цвете бренда, остриём в точку. */
 const PIN = `<svg viewBox="0 0 32 42" width="40" height="52" class="fill-brand drop-shadow-md" aria-hidden="true"><path d="M16 0C7.2 0 0 7 0 15.7 0 27.4 16 42 16 42s16-14.6 16-26.3C32 7 24.8 0 16 0Z"/><circle cx="16" cy="15.5" r="6" fill="#fff"/></svg>`;
 
 /**
- * Карта точки продаж (ТЗ, блок 12) на OpenStreetMap через Leaflet.
+ * Карта точки продаж (ТЗ, блок 12) через Leaflet: светло-серая Esri,
+ * а без ключа Esri — OpenStreetMap в сером.
  * Библиотека и плитки грузятся, когда блок подъезжает к экрану: первый экран
  * не тяжелеет. Колесо мыши листает страницу, а не масштаб; на телефоне
  * страница листается одним пальцем, карта — двумя.
  */
-export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
+export function MapEmbed({
+  title,
+  mapUrl,
+  location,
+  esriApiKey,
+}: MapEmbedProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const lat = location?.lat;
   const lon = location?.lon;
@@ -68,12 +73,8 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
           .zoom({ zoomInTitle: "Приблизить", zoomOutTitle: "Отдалить" })
           .addTo(map);
         map.attributionControl.setPrefix(false);
-        // Плитки серые, чтобы метка и кнопка 2ГИС выделялись на карте
-        L.tileLayer(TILES, {
-          maxZoom: 19,
-          attribution: ATTRIBUTION,
-          className: "grayscale",
-        }).addTo(map);
+        const tiles = basemap(esriApiKey);
+        L.tileLayer(tiles.url, tiles.options).addTo(map);
         L.marker([lat, lon], {
           icon: L.divIcon({
             html: PIN,
@@ -101,7 +102,7 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
       observer.disconnect();
       map?.remove();
     };
-  }, [lat, lon, title]);
+  }, [lat, lon, title, esriApiKey]);
 
   if (lat === undefined || lon === undefined) {
     return <MapPlaceholder title={title} mapUrl={mapUrl} />;
@@ -137,7 +138,10 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
 }
 
 /** Без координат: сетка «улиц», метка и кнопка на 2ГИС. */
-function MapPlaceholder({ title, mapUrl }: Omit<MapEmbedProps, "location">) {
+function MapPlaceholder({
+  title,
+  mapUrl,
+}: Pick<MapEmbedProps, "title" | "mapUrl">) {
   return (
     <div className="relative flex h-56 flex-col items-center justify-center gap-4 overflow-hidden rounded-card border border-line bg-white text-center md:h-64">
       <div
