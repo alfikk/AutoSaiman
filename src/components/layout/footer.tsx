@@ -12,7 +12,7 @@ const linkClass = "transition-colors hover:text-white";
 
 /**
  * Подвал (ТЗ, блок 13): логотип и строка «…с 2009 года», меню, соцсети,
- * контакты, реквизиты и ссылка на политику.
+ * контакты и реквизиты.
  * Шаблонных Quick Links, адреса в Лондоне и чужих контактов из макета нет.
  */
 export function Footer() {
@@ -104,15 +104,12 @@ export function Footer() {
       </Container>
 
       <div className="border-t border-white/10">
-        {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала ссылки */}
-        <Container className="flex flex-col gap-2 pt-6 pb-24 text-xs sm:flex-row sm:items-center sm:justify-between md:pb-28">
+        {/* Снизу запас под плавающую кнопку WhatsApp, чтобы она не закрывала строку «©» */}
+        <Container className="pt-6 pb-24 text-xs md:pb-28">
           <p>
             © {siteConfig.name}
             {legal ? `. ${legal.company}, БИН ${legal.bin}` : null}
           </p>
-          <Link href="/privacy" className={linkClass}>
-            Политика обработки персональных данных
-          </Link>
         </Container>
       </div>
     </footer>
