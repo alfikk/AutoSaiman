@@ -327,6 +327,16 @@ export function ChevronDownIcon(props: IconProps) {
 }
 
 /** Залитый треугольник «▾» 10×6 — стрелка списков на первом экране, как в макете. */
+/** Плюс; в раскрытом `<details className="group">` становится минусом. */
+export function PlusMinusIcon(props: IconProps) {
+  return (
+    <Icon strokeWidth={2.25} {...props}>
+      <path d="M5 12h14" />
+      <path d="M12 5v14" className="group-open:hidden" />
+    </Icon>
+  );
+}
+
 export function CaretDownIcon(props: IconProps) {
   return (
     <svg
