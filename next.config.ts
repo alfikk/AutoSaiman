@@ -14,6 +14,8 @@ const googleAnalytics = [
   "https://*.analytics.google.com",
 ];
 const turnstile = "https://challenges.cloudflare.com";
+// Карта в блоке «Контакты»: стиль Positron, плитки, шрифты и значки
+const openFreeMap = "https://tiles.openfreemap.org";
 const vercelBlob = [
   "https://vercel.com/api/blob/",
   "https://*.blob.vercel-storage.com",
@@ -44,15 +46,16 @@ const contentSecurityPolicy = {
     "data:",
     "blob:",
     "https://i.ytimg.com",
-    // Плитки карты в блоке «Контакты»: Esri, а без ключа — OpenStreetMap
-    "https://static-map-tiles-api.arcgis.com",
-    "https://tile.openstreetmap.org",
+    // Значки и рельеф карты в блоке «Контакты» (OpenFreeMap)
+    openFreeMap,
     ...yandexMetrika,
     ...googleAnalytics,
   ],
   "font-src": ["'self'"],
   "connect-src": [
     "'self'",
+    // Стиль, плитки, шрифты и значки карты в блоке «Контакты»
+    openFreeMap,
     ...vercelBlob,
     ...yandexMetrika,
     "wss://mc.yandex.ru",

@@ -1,13 +1,10 @@
 "use client";
 
-import "leaflet/dist/leaflet.css";
-
-import type { Map as LeafletMap } from "leaflet";
+import type { Map as MapLibreMap } from "maplibre-gl";
 import { useEffect, useRef } from "react";
 
 import { buttonVariants } from "./button";
 import { MapPinIcon, TwoGisIcon } from "./icons";
-import { basemap } from "./map-tiles";
 
 type MapEmbedProps = {
   /** Подпись точки на карте: адрес или название. */
@@ -16,28 +13,48 @@ type MapEmbedProps = {
   mapUrl: string;
   /** Координаты точки. Без них вместо карты — заглушка со ссылкой на 2ГИС. */
   location?: { lat: number; lon: number };
-  /** Ключ Esri: с ним карта светло-серая Esri, без него — OpenStreetMap в сером. */
-  esriApiKey?: string;
 };
 
-const ZOOM = 16;
+/**
+ * Светло-серый стиль Positron от OpenFreeMap: бесплатно, без ключа и лимитов,
+ * в том числе для коммерческих сайтов. Подпись источников MapLibre берёт из стиля.
+ */
+const STYLE = "https://tiles.openfreemap.org/styles/positron";
+/** Уровень 15 при плитках 512 px — тот же масштаб, что 16 у обычных карт. */
+const ZOOM = 15;
+/** Подписи улиц по-русски, где в OpenStreetMap есть русское название. */
+const RU_LABEL: ["coalesce", ["get", string], ["get", string]] = [
+  "coalesce",
+  ["get", "name:ru"],
+  ["get", "name"],
+];
+
+/** Надписи и подсказки карты по-русски: их читает и экранный диктор. */
+const LOCALE = {
+  "NavigationControl.ZoomIn": "Приблизить",
+  "NavigationControl.ZoomOut": "Отдалить",
+  "AttributionControl.ToggleAttribution": "Источники карты",
+  "CooperativeGesturesHandler.WindowsHelpText":
+    "Чтобы изменить масштаб, крутите колесо с зажатой Ctrl",
+  "CooperativeGesturesHandler.MacHelpText":
+    "Чтобы изменить масштаб, крутите колесо с зажатой ⌘",
+  "CooperativeGesturesHandler.MobileHelpText": "Двигайте карту двумя пальцами",
+};
 
 /** Метка в цвете бренда, остриём в точку. */
 const PIN = `<svg viewBox="0 0 32 42" width="40" height="52" class="fill-brand drop-shadow-md" aria-hidden="true"><path d="M16 0C7.2 0 0 7 0 15.7 0 27.4 16 42 16 42s16-14.6 16-26.3C32 7 24.8 0 16 0Z"/><circle cx="16" cy="15.5" r="6" fill="#fff"/></svg>`;
 
+/** Подпись над меткой с уголком вниз. */
+const LABEL_CLASS =
+  "relative mb-2 rounded-btn bg-white px-3 py-1.5 text-sm font-semibold whitespace-nowrap text-ink shadow-[0_6px_20px_rgb(0_0_0/0.16)] after:absolute after:top-full after:left-1/2 after:-translate-x-1/2 after:border-6 after:border-transparent after:border-t-white";
+
 /**
- * Карта точки продаж (ТЗ, блок 12) через Leaflet: светло-серая Esri,
- * а без ключа Esri — OpenStreetMap в сером.
- * Библиотека и плитки грузятся, когда блок подъезжает к экрану: первый экран
- * не тяжелеет. Колесо мыши листает страницу, а не масштаб; на телефоне
- * страница листается одним пальцем, карта — двумя.
+ * Карта точки продаж (ТЗ, блок 12): MapLibre со светло-серым стилем Positron.
+ * Библиотека и карта грузятся, когда блок подъезжает к экрану: первый экран
+ * не тяжелеет. Колесо мыши листает страницу (масштаб — с Ctrl или ⌘);
+ * на телефоне страница листается одним пальцем, карта — двумя.
  */
-export function MapEmbed({
-  title,
-  mapUrl,
-  location,
-  esriApiKey,
-}: MapEmbedProps) {
+export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
   const mapRef = useRef<HTMLDivElement>(null);
   const lat = location?.lat;
   const lon = location?.lon;
@@ -46,7 +63,7 @@ export function MapEmbed({
     const node = mapRef.current;
     if (!node || lat === undefined || lon === undefined) return;
 
-    let map: LeafletMap | undefined;
+    let map: MapLibreMap | undefined;
     let cancelled = false;
 
     const observer = new IntersectionObserver(
@@ -54,44 +71,65 @@ export function MapEmbed({
         if (!entries.some((entry) => entry.isIntersecting)) return;
         observer.disconnect();
 
-        const L = await import("leaflet");
+        const [maplibre] = await Promise.all([
+          import("maplibre-gl"),
+          import("maplibre-gl/dist/maplibre-gl.css"),
+        ]);
         if (cancelled) return;
 
-        const calm = matchMedia("(prefers-reduced-motion: reduce)").matches;
-        map = L.map(node, {
-          center: [lat, lon],
+        // Воркер лежит в public/vendor/ (scripts/copy-maplibre-worker.mjs)
+        maplibre.setWorkerUrl(
+          `/vendor/maplibre-gl-worker-${maplibre.getVersion()}.mjs`,
+        );
+        map = new maplibre.Map({
+          container: node,
+          style: STYLE,
+          center: [lon, lat],
           zoom: ZOOM,
-          scrollWheelZoom: false,
-          dragging: !L.Browser.mobile,
-          zoomAnimation: !calm,
-          fadeAnimation: !calm,
-          markerZoomAnimation: !calm,
-          zoomControl: false,
+          cooperativeGestures: true,
+          dragRotate: false,
+          pitchWithRotate: false,
+          touchPitch: false,
+          rollEnabled: false,
+          locale: { ...LOCALE, "Map.Title": `Карта: ${title}` },
         });
-        // Подписи кнопок по-русски: их читает экранный диктор
-        L.control
-          .zoom({ zoomInTitle: "Приблизить", zoomOutTitle: "Отдалить" })
-          .addTo(map);
-        map.attributionControl.setPrefix(false);
-        const tiles = basemap(esriApiKey);
-        L.tileLayer(tiles.url, tiles.options).addTo(map);
-        L.marker([lat, lon], {
-          icon: L.divIcon({
-            html: PIN,
-            className: "",
-            iconSize: [40, 52],
-            iconAnchor: [20, 52],
+        map.touchZoomRotate.disableRotation();
+        map.keyboard.disableRotation();
+        map.addControl(
+          new maplibre.NavigationControl({
+            showCompass: false,
+            visualizePitch: false,
           }),
-          interactive: false,
-          keyboard: false,
-        })
-          .bindTooltip(title, {
-            permanent: true,
-            direction: "top",
-            offset: [0, -56],
-            className: "map-label",
-          })
-          .addTo(map);
+          "top-left",
+        );
+
+        const loaded = map;
+        loaded.on("style.load", () => {
+          for (const layer of loaded.getStyle().layers) {
+            if (layer.type !== "symbol") continue;
+            const field: unknown = loaded.getLayoutProperty(
+              layer.id,
+              "text-field",
+            );
+            if (JSON.stringify(field ?? null).includes('"name')) {
+              loaded.setLayoutProperty(layer.id, "text-field", RU_LABEL);
+            }
+          }
+        });
+
+        // Метка с подписью — оформление, а не кнопка: убираем её из табуляции
+        const marker = document.createElement("div");
+        marker.className = "flex flex-col items-center";
+        marker.setAttribute("aria-hidden", "true");
+        marker.tabIndex = -1;
+        const label = document.createElement("span");
+        label.className = LABEL_CLASS;
+        label.textContent = title;
+        marker.append(label);
+        marker.insertAdjacentHTML("beforeend", PIN);
+        new maplibre.Marker({ element: marker, anchor: "bottom" })
+          .setLngLat([lon, lat])
+          .addTo(loaded);
       },
       { rootMargin: "400px" },
     );
@@ -102,22 +140,20 @@ export function MapEmbed({
       observer.disconnect();
       map?.remove();
     };
-  }, [lat, lon, title, esriApiKey]);
+  }, [lat, lon, title]);
 
   if (lat === undefined || lon === undefined) {
     return <MapPlaceholder title={title} mapUrl={mapUrl} />;
   }
 
   return (
-    // isolate держит слои Leaflet (z-index до 1000) под липкой шапкой
+    // isolate держит слои карты под липкой шапкой
     <div className="relative isolate h-72 overflow-hidden rounded-card border border-line bg-surface md:h-96">
       <div
         ref={mapRef}
-        role="region"
-        aria-label={`Карта: ${title}`}
-        // Фон и шрифт Leaflet задаёт своим CSS — перебиваем инлайном
-        style={{ background: "transparent", fontFamily: "inherit" }}
-        className="size-full focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-brand"
+        // Шрифт MapLibre задаёт своим CSS — перебиваем инлайном
+        style={{ fontFamily: "inherit" }}
+        className="size-full [&_.maplibregl-canvas:focus-visible]:outline-2 [&_.maplibregl-canvas:focus-visible]:-outline-offset-2 [&_.maplibregl-canvas:focus-visible]:outline-brand"
       />
       <a
         href={mapUrl}
@@ -127,7 +163,7 @@ export function MapEmbed({
         className={buttonVariants({
           variant: "twogis",
           size: "sm",
-          className: "absolute bottom-3 left-3 z-1000 shadow-lg",
+          className: "absolute bottom-3 left-3 z-10 shadow-lg",
         })}
       >
         <TwoGisIcon className="size-5 shrink-0" />

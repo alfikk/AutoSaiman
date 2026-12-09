@@ -17,6 +17,9 @@
 /.next/
 /out/
 
+# воркер MapLibre: копируется из node_modules (scripts/copy-maplibre-worker.mjs)
+/public/vendor/maplibre-gl-worker-*.mjs
+
 # production
 /build
 

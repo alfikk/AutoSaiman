@@ -151,34 +151,22 @@
   }
 }
 
-/* Подпись точки на карте (Leaflet) — в стиле сайта вместо стандартной */
-.leaflet-tooltip.map-label {
-  padding: 0.375rem 0.75rem;
-  border: 0;
-  border-radius: var(--radius-btn);
-  background: #fff;
-  color: var(--color-ink);
-  font-family: var(--font-sans);
-  font-size: 0.875rem;
-  font-weight: 600;
-  box-shadow: 0 6px 20px rgb(0 0 0 / 0.16);
+/* Подпись источников карты (MapLibre) справа, слева место под кнопку «Маршрут в 2ГИС» */
+.maplibregl-map {
+  container-type: inline-size;
 }
-
-/*
- * Подпись поставщиков карты: у Esri она длинная. В одну строку с многоточием,
- * слева место под кнопку «Маршрут в 2ГИС»; целиком — при наведении или фокусе.
- */
-.leaflet-container .leaflet-bottom.leaflet-right {
+.maplibregl-map .maplibregl-ctrl-bottom-right {
   max-width: calc(100% - 13rem);
 }
-.leaflet-container .leaflet-bottom.leaflet-right .leaflet-control-attribution {
-  max-width: 100%;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-.leaflet-container
-  .leaflet-bottom.leaflet-right
-  .leaflet-control-attribution:is(:hover, :focus-within) {
-  white-space: normal;
+
+/* Подпись раскрыта, пока карту не потянут. Если рядом с кнопкой она в строку
+   не помещается (карта уже ~650px), раскрытая встаёт над кнопкой во всю ширину
+   (кнопка 40px + отступ 12px + зазор 8px), свёрнутая в «i» остаётся в углу */
+@container (width < 41rem) {
+  .maplibregl-map .maplibregl-ctrl-bottom-right:has(.maplibregl-compact-show) {
+    max-width: 100%;
+  }
+  .maplibregl-map .maplibregl-ctrl-attrib.maplibregl-compact-show {
+    margin-bottom: 60px;
+  }
 }
