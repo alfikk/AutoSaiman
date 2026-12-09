@@ -104,6 +104,23 @@ export function MapEmbed({ title, mapUrl, location }: MapEmbedProps) {
         );
 
         const loaded = map;
+
+        // Подпись источников сразу свёрнута в «i», раскрывается по нажатию.
+        // MapLibre раскрывает её, как только в ней появляется текст: в конструкторе
+        // (своя ссылка «MapLibre») или когда из стиля приходят источники.
+        // Сворачиваем в тот же момент, до отрисовки, как сама библиотека делает
+        // при перетаскивании карты
+        const attribution = node.querySelector(".maplibregl-ctrl-attrib");
+        const collapseAttribution = () => {
+          if (!attribution?.classList.contains("maplibregl-compact")) return;
+          attribution.classList.remove("maplibregl-compact-show");
+          loaded.off("styledata", collapseAttribution);
+          loaded.off("sourcedata", collapseAttribution);
+        };
+        loaded.on("styledata", collapseAttribution);
+        loaded.on("sourcedata", collapseAttribution);
+        collapseAttribution();
+
         loaded.on("style.load", () => {
           for (const layer of loaded.getStyle().layers) {
             if (layer.type !== "symbol") continue;
